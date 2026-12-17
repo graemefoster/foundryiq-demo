@@ -1,0 +1,11 @@
+CONTOSO CODE OF BUSINESS CONDUCT, CONFLICTS OF INTEREST, AND INSIDER TRADING
+Document ID: LEG-CC-2026-01 | Effective Date: January 1, 2026 | Owner: Office of the General Counsel
+
+1. INSIDER TRADING AND BLACKOUT WINDOWS
+All employees are prohibited from buying or selling Contoso securities (or securities of any prospective M&A target, customer, or partner) while in possession of Material Non-Public Information (MNPI). Standard quarterly trading blackout windows open 14 calendar days prior to the end of each fiscal quarter and close 2 full trading days after public earnings release. Employees designated on a confidential M&A deal team are placed under an event-specific blackout until the transaction is publicly announced or terminated.
+
+2. GIFTS, HOSPITALITY, AND ANTI-BRIBERY
+Contoso strictly complies with the US FCPA, UK Bribery Act, and Australian anti-bribery statutes. Employees may not offer or accept gifts, meals, or entertainment valued above USD $150 per person per year from any vendor or customer without Legal pre-approval. Cash, gift cards, and facilitation payments to government officials are strictly forbidden in any amount.
+
+3. CONFLICTS OF INTEREST AND OUTSIDE WORK
+Outside board seats, advisory roles, or equity stakes exceeding 1% in any vendor, competitor, or AI partner must be disclosed annually via the Legal Ethics Portal. Open-source contributions unrelated to Contoso's core IP are welcome under the Open Source Contribution Guidelines.

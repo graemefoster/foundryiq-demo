@@ -1,0 +1,18 @@
+CONTOSO PERFORMANCE REVIEW CYCLE AND DUAL-TRACK CAREER LADDERS
+Document ID: HR-PR-2026-06 | Effective Date: May 1, 2026 | Owner: People Operations
+
+1. SEMI-ANNUAL REVIEW CADENCE
+Contoso conducts two formal performance checkpoints each year:
+- Mid-Year Growth Check-in (November): Developmental feedback, goal recalibration, and early promotion readiness signal. No compensation changes.
+- Annual Impact & Merit Review (April-May): 360-degree peer feedback (3-5 peers), manager assessment, calibration across peer groups, merit increases, annual bonus multiplier, and RSU refreshers.
+
+2. DUAL-TRACK CAREER PROGRESSION
+Individual Contributors (IC) and People Managers (M) have parallel compensation and influence tracks:
+- IC4 (Senior) <-> M1 (Engineering / Team Manager)
+- IC5 (Staff) <-> M2 (Senior Manager)
+- IC6 (Principal) <-> D1 (Director)
+- IC7 (Distinguished / Partner) <-> VP (Vice President)
+Promotion packets require demonstrated impact sustained over at least two consecutive quarters at the target level, backed by concrete artifacts (architecture specs, customer outcomes, mentorship impact).
+
+3. PERFORMANCE IMPROVEMENT SUPPORT
+Employees rated "Needs Improvement" receive a structured 60-day coaching plan with clear, measurable milestones and bi-weekly check-ins before any formal Performance Improvement Plan (PIP) is initiated.

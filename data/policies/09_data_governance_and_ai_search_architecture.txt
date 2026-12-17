@@ -1,0 +1,14 @@
+CONTOSO ENTERPRISE RAG, VECTOR INDEXING, AND FOUNDRY IQ ARCHITECTURE STANDARD
+Document ID: ENG-AI-2026-14 | Effective Date: November 1, 2026 | Owner: AI Platform Architecture
+
+1. INDEX TOPOLOGY: ONE INDEX VS. SPECIALIZED KNOWLEDGE SOURCES
+Contoso prohibits dumping heterogeneous corporate data into a single monolithic search index. Teams must partition content into clean, domain-scoped indexes or Knowledge Sources whenever documents differ in schema/metadata filters, chunking strategy, refresh cadence, or security model. Cross-domain retrieval is orchestrated via Foundry IQ Knowledge Bases, which perform LLM-driven query planning, parallel subquery fan-out, and semantic reranking.
+
+2. VECTOR QUANTIZATION AND SEARCH ALGORITHM STANDARDS
+All production vector indexes using 3072-dimension text-embedding-3-large embeddings must enable vector compression unless an explicit accuracy exception is approved:
+- Standard analytical corpora: HNSW (m=4 to 8, efConstruction=400, efSearch=500) with Scalar Quantization (int8, ~4x memory reduction) and oversampling=2x with full-precision rescoring.
+- Large-scale (>5M chunks) prose corpora: HNSW with Binary Quantization (1-bit, up to 96% / ~28x memory reduction) paired with oversampling=4x-10x and rescoring to preserve >95% Recall@10 against an exhaustiveKnn baseline.
+- Small reference catalogs (<10,000 vectors) requiring 100% exact recall: exhaustiveKnn is permitted.
+
+3. SECURITY TRIMMING FOR ENTERPRISE AGENTS
+All Foundry Prompt Agents accessing SharePoint or restricted enterprise stores must enforce per-user query-time security trimming via delegated Entra ID tokens (x-ms-query-source-authorization). Remote SharePoint Knowledge Sources are preferred over scheduled ACL-sync indexers whenever near-real-time permission fidelity and Microsoft Purview sensitivity label enforcement are required.

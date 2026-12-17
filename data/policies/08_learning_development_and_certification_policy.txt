@@ -1,0 +1,11 @@
+CONTOSO LEARNING, CONFERENCE, AND PROFESSIONAL CERTIFICATION POLICY
+Document ID: HR-LD-2026-05 | Effective Date: July 1, 2026 | Owner: Talent Development
+
+1. ANNUAL LEARNING AND WELLNESS BUDGET
+Contoso invests heavily in continuous skill growth. Full-time employees receive a dedicated annual learning stipend covering technical books, online courses (Coursera, Pluralsight, O'Reilly), professional certifications (Azure Solutions Architect, AI Engineer, CKA, CISSP), and conference registration fees. Unused balances do not roll over across fiscal years.
+
+2. CONFERENCE ATTENDANCE AND SPEAKING
+Employees accepted as speakers at recognized industry conferences (Microsoft Ignite, Build, KubeCon, NeurIPS, Black Hat) receive full travel and lodging sponsorship outside their departmental learning budget, plus 2 paid preparation days. Attendees who are not speaking must share a 1-page key-takeaways brief in the internal Engineering or Product wiki within 10 business days of returning.
+
+3. TUITION ASSISTANCE FOR DEGREE PROGRAMS
+Employees with at least 12 months of tenure enrolled in accredited job-related Bachelor's or Master's programs may apply for up to USD $10,500 per calendar year in tuition reimbursement upon achieving a grade of B or higher. A 12-month post-reimbursement retention commitment applies to amounts exceeding USD $5,250.

@@ -1,0 +1,18 @@
+CONTOSO TOTAL REWARDS, BASE SALARY BANDS, AND EQUITY VESTING GUIDE
+Document ID: HR-TR-2026-07 | Effective Date: July 1, 2026 | Owner: Compensation Committee
+
+1. COMPENSATION PHILOSOPHY
+Contoso benchmarks base salaries to the 65th percentile and total direct compensation (base + annual performance bonus + equity) to the 75th percentile of peer cloud-software companies in each geographic tier. Compensation bands are reviewed annually every April.
+
+2. ANNUAL PERFORMANCE BONUS TARGETS
+- Individual Contributor Levels IC1-IC3: 10% target bonus
+- Senior & Staff Levels IC4-IC5: 15% target bonus
+- Principal & Engineering Manager M1-M2: 20% target bonus
+- Director & Senior Director: 25%-30% target bonus
+Actual payouts are multiplied by the Company Performance Factor (0.0x to 1.5x based on ARR growth and operating margin) and Individual Impact Rating.
+
+3. RESTRICTED STOCK UNIT (RSU) VESTING SCHEDULE
+New-hire RSU grants vest over 4 years: 25% on the first anniversary of the start date (1-year cliff), followed by 6.25% quarterly over the remaining 12 quarters. Annual refresher grants awarded during the May merit cycle vest quarterly over 4 years with no cliff.
+
+4. EMPLOYEE STOCK PURCHASE PLAN (ESPP)
+Eligible employees may contribute 1% to 15% of base salary to purchase Contoso shares at a 15% discount with a 6-month lookback provision, subject to the statutory USD $25,000 annual IRS Section 423 fair-market-value cap. Executive retention grants and M&A-specific compensation packages are governed separately under Board-approved confidential resolutions.

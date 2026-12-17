@@ -1,0 +1,15 @@
+CONTOSO VENDOR PROCUREMENT, SAAS ONBOARDING, AND SPEND THRESHOLDS
+Document ID: FIN-PR-2026-03 | Effective Date: March 15, 2026 | Owner: Strategic Sourcing
+
+1. SPEND APPROVAL THRESHOLDS
+All third-party software, consulting, and hardware purchases require a Purchase Order (PO) before work begins or contracts are signed:
+- Under USD $10,000/year: Cost-center Manager approval + automated SaaS catalog check.
+- USD $10,000 to USD $50,000/year: Department VP approval + Security Questionnaire (SIG Lite).
+- USD $50,000 to USD $250,000/year: Competitive RFP (minimum 3 bids), Legal redline, SOC 2 Type II review, and Finance Director sign-off.
+- Over USD $250,000/year: CFO and General Counsel sign-off; Board Audit Committee notification if multi-year commitment exceeds USD $1,000,000.
+
+2. SHADOW IT AND SAAS SECURITY REVIEW
+Expensing recurring SaaS tools on corporate credit cards to bypass procurement is strictly prohibited. Any tool that processes customer PII, employee data, or source code must complete a Privacy Impact Assessment (PIA) and support Microsoft Entra ID SAML/OIDC Single Sign-On before production rollout.
+
+3. PAYMENT TERMS AND INVOICING
+Standard vendor payment terms are Net 45 days from receipt of an undisputed invoice referencing a valid PO number. Small-business certified suppliers qualify for accelerated Net 15 terms.

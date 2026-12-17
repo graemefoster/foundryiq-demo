@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foundry IQ — Spatial Architecture Canvas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f172a'/><text x='16' y='21' text-anchor='middle' fill='white' font-family='sans-serif' font-size='13' font-weight='700'>FIQ</text></svg>" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top-chrome" role="banner">
+    <div class="chrome-left">
+      <button type="button" id="btn-home" class="brand-btn" aria-label="Return to Full Architecture Map">
+        <span class="brand-mark" aria-hidden="true">FIQ</span>
+        <span class="brand-text">
+          <span class="brand-title">Foundry IQ</span>
+          <span class="brand-sub">Spatial Architecture Canvas</span>
+        </span>
+      </button>
+    </div>
+
+    <nav class="minimap-nav" aria-label="Architecture stages">
+      <button type="button" class="nav-node" data-stage="overview">
+        <span class="nav-dot dot-neutral" aria-hidden="true"></span>
+        <span>Full Map</span>
+      </button>
+      <span class="nav-sep" aria-hidden="true">›</span>
+      <button type="button" class="nav-node" data-stage="skills">
+        <span class="nav-dot dot-cobalt" aria-hidden="true"></span>
+        <span>1. Skills</span>
+      </button>
+      <button type="button" class="nav-node" data-stage="vectors">
+        <span class="nav-dot dot-cobalt" aria-hidden="true"></span>
+        <span>2. Vectors</span>
+      </button>
+      <button type="button" class="nav-node" data-stage="kb">
+        <span class="nav-dot dot-emerald" aria-hidden="true"></span>
+        <span>3. Knowledge Base</span>
+      </button>
+      <button type="button" class="nav-node" data-stage="entity">
+        <span class="nav-dot dot-violet" aria-hidden="true"></span>
+        <span>4. Entity Graph</span>
+      </button>
+      <button type="button" class="nav-node" data-stage="topic">
+        <span class="nav-dot dot-violet" aria-hidden="true"></span>
+        <span>5. Topic Graph</span>
+      </button>
+      <button type="button" class="nav-node" data-stage="agent">
+        <span class="nav-dot dot-emerald" aria-hidden="true"></span>
+        <span>6. Prompt Agent</span>
+      </button>
+      <button type="button" class="nav-node" data-stage="scaling">
+        <span class="nav-dot dot-amber" aria-hidden="true"></span>
+        <span>7. Scaling</span>
+      </button>
+    </nav>
+
+    <div class="chrome-right">
+      <span id="live-status-tag" class="status-tag tag-neutral" aria-live="polite">Connecting…</span>
+      <button type="button" id="btn-present-toggle" class="chrome-btn" aria-pressed="false">
+        Present Scale
+      </button>
+    </div>
+  </header>
+
+  <main id="canvas-root" class="canvas-root" role="main">
+    <!-- VIEW 1: SPATIAL OVERVIEW MAP -->
+    <section id="view-overview" class="view-overview" aria-label="End-to-End Foundry IQ Spatial Architecture Map">
+      <div class="overview-intro">
+        <div class="overview-heading">
+          <h1>End-to-End Foundry IQ Architecture</h1>
+          <p class="overview-sub">
+            Live spatial telemetry from Azure AI Search &amp; Microsoft Foundry. Click any stage node to zoom into its interactive explainer and live Azure playground.
+          </p>
+        </div>
+        <div class="legend-strip" aria-label="Flow colour legend">
+          <span class="legend-item"><span class="legend-swatch sw-cobalt"></span>Vectors &amp; Ingestion</span>
+          <span class="legend-item"><span class="legend-swatch sw-violet"></span>Graphs &amp; Ontology</span>
+          <span class="legend-item"><span class="legend-swatch sw-emerald"></span>Live Auth &amp; Retrieval</span>
+          <span class="legend-item"><span class="legend-swatch sw-amber"></span>Preview &amp; ACL Scope</span>
+        </div>
+      </div>
+
+      <div id="spatial-map-wrap" class="spatial-map-wrap">
+        <svg id="spatial-flow-svg" class="spatial-flow-svg" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+        <div id="spatial-nodes-layer" class="spatial-nodes-layer"></div>
+      </div>
+
+      <div class="overview-footer-bar">
+        <div id="overview-service-strip" class="service-strip">
+          <span class="meta-kv"><strong>Search:</strong> <span id="meta-search">—</span></span>
+          <span class="meta-kv"><strong>Foundry:</strong> <span id="meta-foundry">—</span></span>
+          <span class="meta-kv"><strong>KB:</strong> <span id="meta-kb">—</span></span>
+          <span class="meta-kv"><strong>Agent Model:</strong> <span id="meta-model">—</span></span>
+        </div>
+        <div class="overview-hint">Tip: Press <kbd>1</kbd>–<kbd>7</kbd> to jump to a stage, <kbd>0</kbd> for Full Map, <kbd>P</kbd> for Present Scale.</div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FOCUSED 55/45 SPLIT STAGE -->
+    <section id="view-stage" class="view-stage" hidden aria-label="Focused Stage Inspector">
+      <div class="stage-subbar">
+        <div class="stage-subbar-left">
+          <button type="button" id="btn-back-overview" class="back-btn">← Full Map</button>
+          <div class="stage-title-group">
+            <h1 id="stage-title">Stage</h1>
+            <span id="stage-badges" class="stage-badges"></span>
+          </div>
+        </div>
+        <div id="stage-neighbors" class="stage-neighbors" aria-label="Connected stages"></div>
+      </div>
+
+      <div class="split-stage">
+        <!-- LEFT 55%: INTERACTIVE ANIMATED EXPLAINER -->
+        <article class="pane pane-explainer" aria-label="Interactive Visual Explainer">
+          <div class="pane-head">
+            <div>
+              <h2 id="explainer-heading">Visual Explainer</h2>
+              <p id="explainer-thesis" class="pane-thesis"></p>
+            </div>
+            <div class="step-controls" role="group" aria-label="Animation step controls">
+              <span id="step-counter" class="step-counter">Frame 0 / 3</span>
+              <button type="button" id="btn-step-reset" class="ctrl-btn ctrl-secondary">Reset</button>
+              <button type="button" id="btn-step-next" class="ctrl-btn ctrl-primary">Step →</button>
+            </div>
+          </div>
+
+          <div id="explainer-subcontrols" class="explainer-subcontrols" hidden></div>
+
+          <div id="diagram-stage" class="diagram-stage" role="img" aria-label="Interactive stage architecture diagram"></div>
+
+          <div class="caption-box">
+            <span id="caption-frame-tag" class="status-tag tag-cobalt">FRAME 0</span>
+            <p id="caption-text" class="caption-text"></p>
+          </div>
+        </article>
+
+        <!-- RIGHT 45%: LIVE AZURE PLAYGROUND -->
+        <aside class="pane pane-playground" aria-label="Live Azure Control Panel">
+          <div class="pane-head">
+            <div>
+              <h2 id="playground-heading">Live Azure Playground</h2>
+              <p id="playground-sub" class="pane-thesis"></p>
+            </div>
+            <span class="status-tag tag-emerald">LIVE API</span>
+          </div>
+
+          <div id="playground-body" class="playground-body"></div>
+
+          <details id="rest-viewer-details" class="rest-viewer">
+            <summary class="rest-summary">
+              <span class="rest-summary-left">
+                <span class="rest-brace">{ }</span>
+                <span>Live REST Call</span>
+                <span id="rest-method-tag" class="status-tag tag-neutral">GET</span>
+              </span>
+              <span id="rest-latency" class="rest-latency"></span>
+            </summary>
+            <div class="rest-content">
+              <div id="rest-url-bar" class="rest-url-bar"></div>
+              <pre id="rest-json-pre" class="rest-json-pre"></pre>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

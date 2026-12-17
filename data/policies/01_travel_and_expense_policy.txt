@@ -1,0 +1,24 @@
+CONTOSO GLOBAL TRAVEL AND EXPENSE POLICY (FY2026-2027)
+Document ID: FIN-TE-2026-04 | Effective Date: July 1, 2026 | Owner: Corporate Treasury
+
+1. PURPOSE AND SCOPE
+This policy governs all business travel, lodging, meals, ground transport, and client entertainment expenses incurred by Contoso employees, contractors, and executives worldwide. All travel must be booked through the Contoso Concur portal at least 14 calendar days prior to departure for domestic flights and 21 calendar days prior for international itineraries.
+
+2. AIRFARE GUIDELINES
+- Flights under 6 hours total block time must be booked in Economy or Main Cabin.
+- Flights between 6 and 9 hours may be booked in Premium Economy with manager pre-approval.
+- Intercontinental flights exceeding 9 hours block time are eligible for Business Class for Senior Directors and above, or for any employee traveling directly to a customer keynote presentation within 12 hours of arrival.
+- Unused flight credits remain corporate property and must be applied to subsequent Contoso trips before booking new tickets.
+
+3. LODGING AND PER DIEM LIMITS
+Hotel nightly rate caps (excluding local occupancy taxes):
+- Tier 1 Cities (Sydney, New York, London, San Francisco, Tokyo, Singapore): up to USD $340 per night.
+- Tier 2 Cities (Melbourne, Seattle, Austin, Dublin, Toronto, Amsterdam): up to USD $255 per night.
+- Tier 3 Cities (All other locations): up to USD $190 per night.
+Daily meal per diem is capped at USD $95/day in Tier 1 cities and USD $75/day elsewhere. Itemized receipts are mandatory for any single expense exceeding USD $25. Alcohol is reimbursable only during approved customer dinners (maximum two drinks per attendee) and never on solo travel.
+
+4. GROUND TRANSPORTATION AND RAIL
+Rail travel is strongly encouraged for regional corridors under 4 hours (for example, London-Paris or Sydney-Canberra). Rideshare services (Uber, Lyft) are reimbursable for airport transfers and client site visits; luxury tiers (Uber Black) require VP approval unless traveling with C-level external guests. Personal vehicle mileage is reimbursed at the current IRS/ATO statutory rate.
+
+5. EXPENSE SUBMISSION AND AUDIT
+Expense reports must be submitted within 15 business days of trip completion. Reports submitted after 45 days require Finance Controller exception sign-off. Contoso runs automated anomaly detection on duplicate receipts, weekend charges, and split transactions. Fraudulent submissions result in immediate disciplinary review.

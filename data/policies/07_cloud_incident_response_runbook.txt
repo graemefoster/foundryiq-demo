@@ -1,0 +1,17 @@
+CONTOSO PRODUCTION CLOUD INCIDENT RESPONSE AND SEVERITY RUNBOOK
+Document ID: ENG-IR-2026-11 | Effective Date: October 1, 2026 | Owner: Site Reliability Engineering
+
+1. SEVERITY DEFINITIONS AND SLA TARGETS
+- SEV-0 (Catastrophic): Complete multi-region outage or confirmed customer data breach. Acknowledge within 5 minutes; executive bridge opened immediately; external status page updated every 15 minutes.
+- SEV-1 (Critical): Major customer-facing service degradation (>5% error rate or p99 latency >10s) in a primary region. Acknowledge within 15 minutes; status updates every 30 minutes.
+- SEV-2 (High): Partial feature impairment with available workaround. Acknowledge within 1 hour; resolved within 1 business day.
+- SEV-3 (Low): Minor non-urgent defect tracked in normal sprint backlog.
+
+2. INCIDENT COMMAND STRUCTURE
+Every SEV-0 and SEV-1 incident assigns three distinct roles:
+- Incident Commander (IC): Coordinates mitigation, delegates tasks, never types production commands directly.
+- Communications Lead: Manages stakeholder updates, customer support briefings, and status.contoso.com.
+- Operations Lead: Executes rollback, traffic failover, or mitigation runbooks with a peer reviewer watching.
+
+3. BLAMELESS POSTMORTEMS
+A written blameless postmortem must be published within 3 business days of any SEV-0 or SEV-1 resolution. Postmortems document timeline, root cause (5 Whys), detection gaps, and P0/P1 corrective actions with named owners and due dates. Corrective actions take priority over new feature work in the following sprint.

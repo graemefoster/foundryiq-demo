@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-scale="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foundry IQ — Keynote Stage Deck</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Slim Top Rail -->
+    <header class="top-rail" role="banner">
+      <div class="rail-brand">
+        <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="Go to Overview">
+          <span class="brand-mark" aria-hidden="true">FIQ</span>
+          <span class="brand-title">Foundry IQ</span>
+        </button>
+        <span class="rail-divider" aria-hidden="true"></span>
+        <span class="env-pill" id="envStatusBadge" title="Live FastAPI backend status">Connecting…</span>
+      </div>
+
+      <nav class="stepper-nav" id="stepperNav" aria-label="Keynote Chapters">
+        <!-- Populated by app.js -->
+      </nav>
+
+      <div class="rail-actions">
+        <button type="button" class="rail-btn" id="scaleToggleBtn" aria-pressed="false" title="Toggle Conference Projection Scale (?scale=present)">
+          <span class="btn-label">Present</span>
+        </button>
+
+        <div class="portal-menu-wrap">
+          <button type="button" class="rail-btn" id="portalMenuBtn" aria-expanded="false" aria-controls="portalPopover">
+            <span class="btn-label">Portal</span>
+            <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="portal-popover" id="portalPopover" hidden role="menu" aria-label="Azure Portal Shortcuts">
+            <div class="popover-head">Azure Resource Shortcuts</div>
+            <div class="popover-list" id="portalLinksList">
+              <div class="popover-empty">Loading /api/config…</div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="rail-btn rail-btn-lab" id="openLabBtn" aria-controls="workbenchDrawer">
+          <span class="btn-label">Live Lab</span>
+        </button>
+
+        <button type="button" class="rail-btn rail-btn-api" id="openApiBtn" aria-controls="workbenchDrawer">
+          <span class="mono-brace">{ }</span>
+          <span class="btn-label">API</span>
+          <span class="api-badge" id="apiCallCount" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Keynote Stage -->
+    <main class="stage-main" id="stageMain" role="main">
+      <!-- Overview View (state=overview) -->
+      <section class="stage-view" id="overviewView" aria-labelledby="overviewHeading" hidden>
+        <div class="overview-grid">
+          <div class="overview-hero">
+            <div class="eyebrow-row">
+              <span class="chapter-index">00 / OVERVIEW</span>
+              <span class="sq-tag sq-tag-cobalt">LIVE AZURE BACKEND</span>
+              <span class="sq-tag sq-tag-neutral" id="overviewModelTag">gpt-5-mini · text-embedding-3-large</span>
+            </div>
+            <h1 class="overview-title" id="overviewHeading">
+              Enterprise Retrieval, Knowledge Graphs &amp; Security-Trimmed Agents
+            </h1>
+            <p class="overview-lead">
+              A step-choreographed architectural walkthrough of Azure AI Search &amp; Foundry IQ — from document chunking and binary quantization to agentic knowledge bases, GQL entity graphs, topic diversification, and pre-LLM SharePoint ACL enforcement.
+            </p>
+            <div class="overview-cta-row">
+              <button type="button" class="primary-btn" id="startKeynoteBtn">Begin at 01. Skills Pipeline →</button>
+              <button type="button" class="secondary-btn" id="overviewLabBtn">Inspect Live Environment</button>
+            </div>
+            <div class="overview-meta-strip" id="overviewMetaStrip">
+              <div class="meta-cell">
+                <span class="meta-k">Search Service</span>
+                <span class="meta-v mono" id="metaSearchName">—</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-k">Knowledge Base</span>
+                <span class="meta-v mono" id="metaKbName">—</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-k">Graph Index</span>
+                <span class="meta-v mono" id="metaGraphIndex">—</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-k">Prompt Agent</span>
+                <span class="meta-v mono" id="metaAgentName">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="overview-chapters" id="overviewChapterCards" aria-label="Chapter Storyboard">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Diagram Stage (states 1..7) -->
+      <section class="stage-view" id="chapterView" aria-labelledby="chapterTitle" hidden>
+        <div class="stage-header">
+          <div class="stage-header-left">
+            <div class="eyebrow-row">
+              <span class="chapter-index" id="chapterIndex">01 / 07</span>
+              <span class="sq-tag sq-tag-amber" id="chapterPreviewTag" hidden>PREVIEW</span>
+              <span class="chapter-kicker" id="chapterKicker">Ingestion &amp; Projection</span>
+            </div>
+            <h1 class="stage-title" id="chapterTitle">Skills Pipeline</h1>
+            <p class="stage-thesis" id="chapterThesis"></p>
+          </div>
+
+          <div class="stage-controls" role="group" aria-label="Diagram Step Controls">
+            <span class="frame-counter mono" id="frameCounter" aria-live="polite">Frame 0 / 3</span>
+            <button type="button" class="secondary-btn" id="resetStepBtn">Reset</button>
+            <button type="button" class="primary-btn" id="nextStepBtn">Step →</button>
+          </div>
+        </div>
+
+        <!-- Optional Section Sub-Controls (e.g. Vector 4-mode, Graph provenance, User A/B, Scaling grid) -->
+        <div class="diagram-toolbar" id="diagramToolbar" hidden></div>
+
+        <!-- Full-bleed Crisp Stage Card -->
+        <div class="diagram-stage-card" id="diagramStageCard">
+          <div class="canvas-viewport" id="canvasViewport">
+            <canvas id="stageCanvas" aria-label="Interactive architecture diagram"></canvas>
+            <div id="stageSvgLayer" class="svg-layer" hidden></div>
+          </div>
+
+          <div class="stage-caption-bar">
+            <div class="caption-main">
+              <span class="caption-badge mono" id="captionFrameTag">FRAME 0</span>
+              <p class="caption-text" id="captionText"></p>
+            </div>
+            <div class="caption-aside" id="captionFactNote"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Prev / Next Footer Bar -->
+        <div class="stage-footer-nav">
+          <button type="button" class="nav-arrow-btn" id="prevChapterBtn">← Previous</button>
+          <div class="stage-footer-hints">
+            <span class="hint-key mono">←</span>
+            <span class="hint-key mono">→</span>
+            <span class="hint-label">Navigate slides</span>
+            <span class="hint-sep" aria-hidden="true">·</span>
+            <button type="button" class="inline-lab-trigger" id="footerLabTrigger">Open Live Lab for this chapter ↗</button>
+          </div>
+          <button type="button" class="nav-arrow-btn" id="nextChapterBtn">Next →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Slide-over Live Lab + API Inspector Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="workbench-drawer" id="workbenchDrawer" role="dialog" aria-modal="true" aria-label="Live Lab and API Inspector" hidden>
+      <div class="drawer-header">
+        <div class="drawer-tabs" role="tablist">
+          <button type="button" class="drawer-tab is-active" id="tabLiveLab" role="tab" aria-selected="true" data-tab="lab">
+            Live Lab
+          </button>
+          <button type="button" class="drawer-tab" id="tabApiInspector" role="tab" aria-selected="false" data-tab="api">
+            { } API Inspector
+          </button>
+        </div>
+        <div class="drawer-header-right">
+          <span class="sq-tag sq-tag-neutral mono" id="drawerChapterTag">overview</span>
+          <button type="button" class="icon-close-btn" id="closeDrawerBtn" aria-label="Close drawer">✕</button>
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-pane" id="labPane" role="tabpanel" aria-labelledby="tabLiveLab">
+          <!-- Dynamically rendered per active chapter by lab.js -->
+        </div>
+
+        <div class="drawer-pane" id="apiPane" role="tabpanel" aria-labelledby="tabApiInspector" hidden>
+          <div class="api-inspector-head">
+            <div>
+              <div class="api-inspector-title">Live Wire Trace</div>
+              <div class="api-inspector-sub">Most recent FastAPI &amp; Azure Search REST calls</div>
+            </div>
+            <button type="button" class="secondary-btn btn-sm" id="clearApiLogBtn">Clear</button>
+          </div>
+          <div class="api-history-strip" id="apiHistoryStrip"></div>
+          <div class="api-detail-view" id="apiDetailView">
+            <div class="empty-state">Trigger any Live Lab action to inspect the request and colourised JSON response.</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="./diagrams.js"></script>
+  <script src="./lab.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

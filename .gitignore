@@ -1,0 +1,8 @@
+.venv/
+.env
+.agent-runs/
+.agentcraft/
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/

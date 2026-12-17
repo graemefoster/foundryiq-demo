@@ -1,0 +1,18 @@
+CONTOSO INFORMATION SECURITY, ZERO TRUST, AND ENDPOINT POLICY
+Document ID: SEC-ZT-2026-09 | Effective Date: September 1, 2026 | Owner: CISO Office
+
+1. ZERO TRUST IDENTITY AND AUTHENTICATION
+All access to Contoso corporate applications, Azure subscriptions, and Microsoft 365 data requires phishing-resistant MFA using FIDO2 security keys or Windows Hello for Business / macOS Platform SSO. SMS and voice-call MFA are permanently disabled across the tenant. Legacy basic authentication and long-lived static API keys are prohibited in production services; workloads must use Microsoft Entra Managed Identities.
+
+2. DATA CLASSIFICATION AND PURVIEW LABELS
+Every document stored in SharePoint, OneDrive, or Azure Storage must carry a Microsoft Purview sensitivity label:
+- Public: Approved for external marketing and public web publishing.
+- General: Standard internal business information (default label).
+- Confidential: Restricted to named teams or departments; encrypted with RMS.
+- Highly Confidential (Restricted): Board materials, M&A negotiations, executive compensation, and unannounced financials. Access is strictly need-to-know with watermarking and no external sharing.
+
+3. AI AND GENERATIVE MODEL USAGE
+Employees must never paste Confidential or Highly Confidential customer data, source code, or M&A materials into consumer AI chatbots. Only enterprise-governed Microsoft Foundry deployments and M365 Copilot with tenant data boundary protection and Purview label enforcement are authorized. AI agents accessing SharePoint must enforce query-time user-delegated security trimming so users never see documents outside their ACLs.
+
+4. ENDPOINT MANAGEMENT AND INCIDENT REPORTING
+Corporate laptops must run Microsoft Intune MDM with full-disk encryption (BitLocker/FileVault) and Defender for Endpoint. Suspected phishing, lost devices, or accidental data exposure must be reported to secops@contoso.com or the #sec-incident channel within 1 hour of discovery.

@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en" data-register="streamlined" data-scale="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foundry IQ — Precision Engineering Lab</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Top Instrumentation Header -->
+    <header class="top-bar" role="banner">
+      <div class="top-bar-left">
+        <button id="btn-rail-toggle" class="icon-btn" type="button" aria-label="Toggle navigation rail" aria-expanded="true" title="Collapse or expand navigation rail">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1.5" y="2.5" width="13" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+            <line x1="5.5" y1="2.5" x2="5.5" y2="13.5" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+        </button>
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">IQ</span>
+          <div class="brand-text">
+            <span class="brand-title">Foundry IQ</span>
+            <span class="brand-sub">Precision Engineering Lab</span>
+          </div>
+        </div>
+        <span class="sep-v" aria-hidden="true"></span>
+        <div class="mode-switch" role="group" aria-label="View density register">
+          <button id="btn-mode-brief" class="mode-btn is-active" type="button" data-register-target="streamlined">Brief</button>
+          <button id="btn-mode-lab" class="mode-btn" type="button" data-register-target="dense">Lab</button>
+        </div>
+      </div>
+
+      <div class="top-bar-right">
+        <div id="portal-links" class="portal-links" aria-label="Azure Portal links">
+          <span class="tag tag-neutral">Connecting…</span>
+        </div>
+        <span class="sep-v" aria-hidden="true"></span>
+        <button id="btn-scale-toggle" class="ctrl-btn" type="button" aria-pressed="false" title="Toggle projector presentation scale (?scale=present)">
+          <span class="dot dot-cobalt" aria-hidden="true"></span>
+          <span>Present Scale</span>
+        </button>
+        <button id="btn-wire-toggle" class="ctrl-btn" type="button" aria-expanded="false" aria-controls="wire-ribbon" title="Toggle Azure REST Wire-Trace Ribbon">
+          <span class="mono" id="wire-count-badge">0</span>
+          <span>Wire Trace</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Workspace Body: Left Vertical Rail + Main Canvas -->
+    <div class="workspace-body">
+      <nav id="nav-rail" class="nav-rail" aria-label="Lab modules">
+        <div class="rail-header">
+          <span class="rail-section-label">INSTRUMENTS</span>
+          <span id="rail-service-name" class="rail-service mono">—</span>
+        </div>
+        <ul class="rail-list" role="list">
+          <li>
+            <button class="rail-item is-active" type="button" data-state="overview">
+              <span class="rail-code mono">01</span>
+              <span class="rail-label">Overview</span>
+              <span class="health-dot" id="dot-overview" title="Service telemetry status"></span>
+            </button>
+          </li>
+          <li>
+            <button class="rail-item" type="button" data-state="skills">
+              <span class="rail-code mono">02</span>
+              <span class="rail-label">Skills Pipeline</span>
+              <span class="health-dot" id="dot-skills" title="Skills overview status"></span>
+            </button>
+          </li>
+          <li>
+            <button class="rail-item" type="button" data-state="vectors">
+              <span class="rail-code mono">03</span>
+              <span class="rail-label">Vector &amp; Quant</span>
+              <span class="health-dot" id="dot-vectors" title="Vector stats status"></span>
+            </button>
+          </li>
+          <li>
+            <button class="rail-item" type="button" data-state="kb">
+              <span class="rail-code mono">04</span>
+              <span class="rail-label">Knowledge Bases</span>
+              <span class="health-dot" id="dot-kb" title="Knowledge Base status"></span>
+            </button>
+          </li>
+          <li>
+            <button class="rail-item" type="button" data-state="entity">
+              <span class="rail-code mono">05</span>
+              <span class="rail-label">Entity Graph</span>
+              <span class="health-dot" id="dot-entity" title="Entity Graph status"></span>
+            </button>
+          </li>
+          <li>
+            <button class="rail-item" type="button" data-state="topic">
+              <span class="rail-code mono">06</span>
+              <span class="rail-label">Topic Graph</span>
+              <span class="health-dot" id="dot-topic" title="Topic Graph status"></span>
+            </button>
+          </li>
+          <li>
+            <button class="rail-item" type="button" data-state="agent">
+              <span class="rail-code mono">07</span>
+              <span class="rail-label">2-User ACL Agent</span>
+              <span class="health-dot" id="dot-agent" title="Agent auth status"></span>
+            </button>
+          </li>
+          <li>
+            <button class="rail-item" type="button" data-state="scaling">
+              <span class="rail-code mono">08</span>
+              <span class="rail-label">Scaling &amp; CU/h</span>
+              <span class="health-dot is-ok" id="dot-scaling" title="Model ready"></span>
+            </button>
+          </li>
+        </ul>
+        <div class="rail-footer">
+          <div class="rail-meta-row">
+            <span class="rail-meta-key">Region</span>
+            <span class="mono">australiaeast</span>
+          </div>
+          <div class="rail-meta-row">
+            <span class="rail-meta-key">API</span>
+            <span class="mono">2026-11-01-preview</span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main Viewport -->
+      <main id="lab-main" class="lab-main" tabindex="-1">
+        <!-- SECTION 1: OVERVIEW -->
+        <section id="sec-overview" class="lab-section is-active" data-section="overview">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">01 / SYSTEM TELEMETRY &amp; CAPABILITY MATRIX</div>
+              <h1 class="section-title">Azure AI Search &amp; Foundry IQ Architecture</h1>
+              <p class="section-lead">
+                Live instrumentation over your deployed Azure AI Search service and Foundry project. Switch between
+                <strong>Brief</strong> (executive summary) and <strong>Lab</strong> (dense interactive controls), or
+                open the bottom Wire Trace ribbon to inspect every REST call.
+              </p>
+            </div>
+            <div class="head-actions">
+              <button id="btn-refresh-overview" class="btn btn-secondary" type="button">Refresh Telemetry</button>
+              <button class="btn btn-primary" type="button" data-jump="vectors">Open Vector Simulator →</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip" id="overview-telemetry">
+            <div class="metric-card">
+              <div class="metric-label">Vector Docs (float32)</div>
+              <div class="metric-value mono" id="ov-vec-docs">—</div>
+              <div class="metric-sub mono" id="ov-vec-mem">Awaiting /api/vectors/stats</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Binary 1-bit Footprint</div>
+              <div class="metric-value mono sig-emerald" id="ov-bin-pct">—</div>
+              <div class="metric-sub mono" id="ov-bin-bytes">vs float32 HNSW</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Entity Graph Nodes</div>
+              <div class="metric-value mono sig-violet" id="ov-graph-nodes">—</div>
+              <div class="metric-sub mono" id="ov-graph-edges">Awaiting /api/graph/overview</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Knowledge Base &amp; Agent</div>
+              <div class="metric-value mono sig-cobalt" id="ov-kb-name">—</div>
+              <div class="metric-sub mono" id="ov-agent-model">Awaiting /api/config</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Capability Matrix</h2>
+                <p class="card-sub">Click any instrument row to open its live workbench.</p>
+              </div>
+              <div class="card-badges">
+                <span class="tag tag-emerald">GA</span>
+                <span class="tag tag-amber">PREVIEW</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Instrument</th>
+                    <th>Surface</th>
+                    <th>Live Endpoint</th>
+                    <th>Engineering Signal</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-600">02 · Skills Pipeline</td>
+                    <td>Indexer + Skillset + Projections</td>
+                    <td class="mono">/api/skills/overview</td>
+                    <td>Document cracking, chunking, integrated 3072-d embeddings</td>
+                    <td><span class="tag tag-emerald">GA</span></td>
+                    <td><button class="btn-link" type="button" data-jump="skills">Inspect →</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-600">03 · Vector &amp; Quantization</td>
+                    <td>kNN vs HNSW vs Scalar vs Binary</td>
+                    <td class="mono">/api/vectors/compare</td>
+                    <td>Memory compression (~28× binary), oversampling + disk rescoring</td>
+                    <td><span class="tag tag-emerald">GA</span></td>
+                    <td><button class="btn-link" type="button" data-jump="vectors">Simulate →</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-600">04 · Knowledge Bases</td>
+                    <td>Agentic Retrieval + SharePoint</td>
+                    <td class="mono">/api/kb/retrieve</td>
+                    <td>Query splitting, low-effort reasoning, Remote vs Indexed SharePoint</td>
+                    <td><span class="tag tag-amber">PREVIEW</span></td>
+                    <td><button class="btn-link" type="button" data-jump="kb">Test KB →</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-600">05 · Entity Graph &amp; GQL</td>
+                    <td>Ontology-Typed Multi-Hop Graph</td>
+                    <td class="mono">/api/graph/gql</td>
+                    <td>117 nodes / 109 edges, anchor-first GQL + hydrated provenance</td>
+                    <td><span class="tag tag-amber">PREVIEW</span></td>
+                    <td><button class="btn-link" type="button" data-jump="entity">Explore →</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-600">06 · Topic Graph</td>
+                    <td>Diversity-Gated Vector Retrieval</td>
+                    <td class="mono">/api/topic-graph/compare</td>
+                    <td>none vs balanced vs diverse topic coverage across clusters</td>
+                    <td><span class="tag tag-amber">PREVIEW</span></td>
+                    <td><button class="btn-link" type="button" data-jump="topic">Compare →</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-600">07 · 2-User ACL Agent</td>
+                    <td>Foundry Prompt Agent + Entra JWT</td>
+                    <td class="mono">/api/agent/compare</td>
+                    <td>Per-user x-ms-query-source-authorization trimming race</td>
+                    <td><span class="tag tag-amber">PREVIEW</span></td>
+                    <td><button class="btn-link" type="button" data-jump="agent">Run Race →</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-600">08 · Scaling &amp; Serverless</td>
+                    <td>Dedicated R×P vs Serverless CU/h</td>
+                    <td class="mono">Capacity Model</td>
+                    <td>Replica SLA tiers vs 0 CU/h idle (~10m) with storage billed</td>
+                    <td><span class="tag tag-amber">PREVIEW</span></td>
+                    <td><button class="btn-link" type="button" data-jump="scaling">Model →</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: SKILLS PIPELINE -->
+        <section id="sec-skills" class="lab-section" data-section="skills">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">02 / INGESTION &amp; ENRICHMENT PIPELINE</div>
+              <h1 class="section-title">Skills Pipeline &amp; Index Projections</h1>
+              <p class="section-lead">
+                Step through how raw policy documents are cracked, split into overlapping chunks, embedded via
+                Azure OpenAI, and projected into searchable index rows.
+              </p>
+            </div>
+            <div class="head-actions">
+              <button id="btn-skills-load" class="btn btn-secondary" type="button">Reload Live Skillset</button>
+            </div>
+          </div>
+
+          <!-- Interactive Animated Conveyor Belt -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Animated Enrichment Conveyor</h2>
+                <p class="card-sub" id="conveyor-stage-desc">Stage 1 of 5: Blob Storage source documents queued for cracking.</p>
+              </div>
+              <div class="btn-group">
+                <button id="btn-conv-step" class="btn btn-primary" type="button">Step →</button>
+                <button id="btn-conv-play" class="btn btn-secondary" type="button">Auto-Play</button>
+                <button id="btn-conv-reset" class="btn btn-ghost" type="button">Reset</button>
+              </div>
+            </div>
+            <div class="canvas-stage">
+              <canvas id="canvas-skills-conveyor" class="lab-canvas" height="210" aria-label="Animated skills pipeline conveyor diagram"></canvas>
+            </div>
+          </div>
+
+          <div class="grid-2 lab-detail-block">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Live Skillset &amp; Indexer Telemetry</h2>
+                  <p class="card-sub">Fetched from <span class="mono">GET /api/skills/overview</span></p>
+                </div>
+                <span class="tag tag-emerald" id="skills-indexer-badge">Loading…</span>
+              </div>
+              <div id="skills-meta-grid" class="kv-grid">
+                <div class="kv-item"><span class="kv-k">Skillset</span><span class="kv-v mono" id="sk-name">—</span></div>
+                <div class="kv-item"><span class="kv-k">Skills Count</span><span class="kv-v mono" id="sk-count">—</span></div>
+                <div class="kv-item"><span class="kv-k">Indexed Chunks</span><span class="kv-v mono" id="sk-docs">—</span></div>
+                <div class="kv-item"><span class="kv-k">Storage Size</span><span class="kv-v mono" id="sk-storage">—</span></div>
+              </div>
+              <div id="skills-list" class="stack-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Projected Chunk Inspector</h2>
+                  <p class="card-sub">Live sample chunks from <span class="mono">contoso-policies-skills</span></p>
+                </div>
+                <input id="skills-chunk-filter" class="input-compact" type="search" placeholder="Filter chunks by title or text…" aria-label="Filter indexed chunks" />
+              </div>
+              <div id="skills-chunks-list" class="chunk-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: VECTOR SEARCH & QUANTIZATION -->
+        <section id="sec-vectors" class="lab-section" data-section="vectors">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">03 / VECTOR INDEXING &amp; QUANTIZATION LAB</div>
+              <h1 class="section-title">2D Vector Space Simulator &amp; 4-Way Live Benchmark</h1>
+              <p class="section-lead">
+                Explore how Exhaustive kNN, HNSW graph hops, and Binary 1-bit quantization with oversampling + disk
+                rescoring trade RAM, latency, and Recall@K — then verify live against 4 Azure AI Search indexes.
+              </p>
+            </div>
+            <div class="head-actions">
+              <span class="tag tag-cobalt">text-embedding-3-large · 3072-d</span>
+            </div>
+          </div>
+
+          <!-- Interactive 2D Vector Embedding & Quantization Canvas -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Interactive Vector Space, 3D HNSW Layers &amp; Quantization Simulator</h2>
+                <p class="card-sub" id="sim-sub-hint">Click anywhere in the canvas to reposition the query vector <strong>Q</strong>. Step through algorithms frame by frame.</p>
+              </div>
+              <div class="btn-group" role="tablist" aria-label="Vector search algorithm">
+                <button class="seg-btn is-active" type="button" data-vec-mode="knn">Exhaustive kNN</button>
+                <button class="seg-btn" type="button" data-vec-mode="hnsw">HNSW 3D Layers</button>
+                <button class="seg-btn" type="button" data-vec-mode="binary">Binary 1-bit + Rescore</button>
+              </div>
+            </div>
+
+            <div class="sim-toolbar">
+              <div class="btn-group">
+                <button id="btn-vec-step" class="btn btn-primary" type="button">Step →</button>
+                <button id="btn-vec-play" class="btn btn-secondary" type="button">Animate</button>
+                <button id="btn-vec-reset" class="btn btn-ghost" type="button">Reset</button>
+              </div>
+              <div class="sim-readouts">
+                <div class="readout-pill">
+                  <span class="readout-k">Params</span>
+                  <span class="readout-v mono" id="sim-params">exact scan</span>
+                </div>
+                <div class="readout-pill">
+                  <span class="readout-k">Hops / Ops</span>
+                  <span class="readout-v mono" id="sim-ops">0</span>
+                </div>
+                <div class="readout-pill">
+                  <span class="readout-k">RAM / Vector</span>
+                  <span class="readout-v mono" id="sim-ram">12,288 B</span>
+                </div>
+                <div class="readout-pill">
+                  <span class="readout-k">Est. Recall@5</span>
+                  <span class="readout-v mono sig-emerald" id="sim-recall">100.0%</span>
+                </div>
+                <div class="readout-pill">
+                  <span class="readout-k">Stage</span>
+                  <span class="readout-v mono" id="sim-stage">Ready</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="canvas-stage">
+              <canvas id="canvas-vector-sim" class="lab-canvas" height="340" aria-label="2D vector embedding and quantization simulator"></canvas>
+            </div>
+          </div>
+
+          <!-- Live 4-Way Benchmark -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Live 4-Way Index Benchmark</h2>
+                <p class="card-sub">Parallel query across <span class="mono">vec-exact-knn</span>, <span class="mono">vec-hnsw-float32</span>, <span class="mono">vec-hnsw-scalar</span>, and <span class="mono">vec-hnsw-binary</span>.</p>
+              </div>
+              <span class="tag tag-emerald">LIVE AZURE SEARCH</span>
+            </div>
+
+            <form id="form-vector-compare" class="control-bar">
+              <label class="field field-grow">
+                <span class="field-label">Query</span>
+                <input id="vec-query" class="input" type="text" value="What is Contoso's parental leave policy for full-time employees?" required />
+              </label>
+              <label class="field field-sm">
+                <span class="field-label">Top K: <strong class="mono" id="vec-k-val">5</strong></span>
+                <input id="vec-k" type="range" min="3" max="15" value="5" />
+              </label>
+              <label class="field field-sm">
+                <span class="field-label">Oversampling: <strong class="mono" id="vec-os-val">4×</strong></span>
+                <input id="vec-os" type="range" min="1" max="10" step="1" value="4" />
+              </label>
+              <label class="check-field">
+                <input id="vec-hybrid" type="checkbox" />
+                <span>Hybrid BM25+RRF</span>
+              </label>
+              <button id="btn-vec-run" class="btn btn-primary" type="submit">Run 4-Way Benchmark</button>
+            </form>
+
+            <!-- Memory footprint bar chart from /api/vectors/stats -->
+            <div id="vec-memory-bars" class="memory-bars"></div>
+
+            <!-- Live comparison grid -->
+            <div id="vec-compare-grid" class="compare-grid-4"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: KNOWLEDGE BASES & SHAREPOINT -->
+        <section id="sec-kb" class="lab-section" data-section="kb">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">04 / AGENTIC RETRIEVAL &amp; ENTERPRISE SOURCES <span class="tag tag-amber">PREVIEW</span></div>
+              <h1 class="section-title">Knowledge Bases, SharePoint &amp; Ontology Ecosystem</h1>
+              <p class="section-lead">
+                Inspect how a Knowledge Base decomposes a complex prompt into parallel sub-queries across Search
+                indexes and Remote SharePoint, with low reasoning effort in <span class="mono">australiaeast</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Animated Query Splitter -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Agentic Query Splitter &amp; Federation Architecture</h2>
+                <p class="card-sub">Step through query planning, parallel source dispatch, and grounded synthesis.</p>
+              </div>
+              <div class="btn-group">
+                <button id="btn-kb-step" class="btn btn-primary" type="button">Step →</button>
+                <button id="btn-kb-reset" class="btn btn-ghost" type="button">Reset</button>
+              </div>
+            </div>
+            <div class="canvas-stage">
+              <canvas id="canvas-kb-splitter" class="lab-canvas" height="190" aria-label="Animated Knowledge Base query splitter diagram"></canvas>
+            </div>
+          </div>
+
+          <!-- Remote vs Indexed SharePoint + Retriever 1 / Fabric IQ -->
+          <div class="grid-2 lab-detail-block">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">Remote SharePoint vs Indexed SharePoint</h2>
+                <span class="tag tag-amber">ACL FRESHNESS</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Dimension</th>
+                      <th>Remote SharePoint KS</th>
+                      <th>Indexed SharePoint</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="fw-600">Data Residency</td>
+                      <td>Zero copy; federated via M365 Copilot Retrieval API</td>
+                      <td>Duplicated chunks + vectors inside Azure AI Search</td>
+                    </tr>
+                    <tr>
+                      <td class="fw-600">ACL Trimming</td>
+                      <td>Per-user Entra token (<span class="mono">x-ms-query-source-authorization</span>); freshness follows M365 sync (not instantaneous)</td>
+                      <td>Indexed ACL metadata fields; refreshed on indexer schedule</td>
+                    </tr>
+                    <tr>
+                      <td class="fw-600">Best For</td>
+                      <td>Live intranet docs, strict governance, rapid onboarding</td>
+                      <td>Custom skillsets, binary quantization, low-ms vector SLA</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">Retriever 1 &amp; Fabric IQ / Ontology Ecosystem</h2>
+                <span class="tag tag-violet">ARCHITECTURE</span>
+              </div>
+              <div class="eco-grid">
+                <div class="eco-node">
+                  <div class="eco-title">Retriever 1 (Agentic Planner)</div>
+                  <p class="eco-desc">Small reasoning model (<span class="mono">gpt-5-mini</span>) rewrites conversation context into parallel sub-queries, ranks fused passages, and emits structured citations.</p>
+                </div>
+                <div class="eco-node">
+                  <div class="eco-title">Fabric IQ &amp; Shared Ontology</div>
+                  <p class="eco-desc">Aligns unstructured Search Knowledge Sources with structured OneLake / Fabric semantic models so agents traverse entities, KPIs, and policies over one contract.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live KB Tester -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Live Knowledge Base Retrieve Tester</h2>
+                <p class="card-sub">Calls <span class="mono">POST /api/kb/retrieve</span> (reasoning effort pinned to <span class="mono">low</span> by default for <span class="mono">australiaeast</span>).</p>
+              </div>
+              <div id="kb-inline-auth" class="inline-auth-bar"></div>
+            </div>
+
+            <form id="form-kb-retrieve" class="control-bar">
+              <label class="field field-grow">
+                <span class="field-label">Question</span>
+                <input id="kb-query" class="input" type="text" value="Compare remote work eligibility and travel expense approval rules at Contoso." required />
+              </label>
+              <label class="field field-xs">
+                <span class="field-label">Effort</span>
+                <select id="kb-effort" class="input">
+                  <option value="low" selected>low (recommended)</option>
+                  <option value="minimal">minimal</option>
+                </select>
+              </label>
+              <label class="field field-xs">
+                <span class="field-label">Caller Token</span>
+                <select id="kb-user-slot" class="input">
+                  <option value="default">Default (az cli)</option>
+                  <option value="userA">User A</option>
+                  <option value="userB">User B</option>
+                </select>
+              </label>
+              <label class="check-field">
+                <input id="kb-src-search" type="checkbox" checked />
+                <span>Search KS</span>
+              </label>
+              <label class="check-field">
+                <input id="kb-src-sp" type="checkbox" checked />
+                <span>Remote SharePoint</span>
+              </label>
+              <button id="btn-kb-run" class="btn btn-primary" type="submit">Retrieve</button>
+            </form>
+
+            <div id="kb-results" class="results-pane">
+              <div class="empty-hint">Run a live Knowledge Base query to inspect sub-query activity, latency, and grounded references.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: ENTITY GRAPH & GQL -->
+        <section id="sec-entity" class="lab-section" data-section="entity">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">05 / FOUNDRY IQ KNOWLEDGE GRAPH <span class="tag tag-amber">PREVIEW</span></div>
+              <h1 class="section-title">Interactive Force-Directed Entity Graph &amp; GQL</h1>
+              <p class="section-lead">
+                Live ontology graph from <span class="mono">GET /api/graph/overview</span> (117 real nodes &amp; 109 edges).
+                Hover or click any node, pan/zoom, and run live GQL or multi-hop KB retrieval to auto-highlight matching paths.
+              </p>
+            </div>
+            <div class="head-actions">
+              <span class="tag tag-violet mono" id="graph-counts-badge">Loading graph…</span>
+            </div>
+          </div>
+
+          <div class="graph-workbench">
+            <div class="card graph-canvas-card">
+              <div class="card-head">
+                <div class="legend-strip" id="graph-legend" role="group" aria-label="Filter ontology classes"></div>
+                <div class="btn-group">
+                  <button id="btn-graph-zoom-in" class="btn btn-ghost btn-sm" type="button" title="Zoom in">+</button>
+                  <button id="btn-graph-zoom-out" class="btn btn-ghost btn-sm" type="button" title="Zoom out">−</button>
+                  <button id="btn-graph-fit" class="btn btn-secondary btn-sm" type="button">Fit View</button>
+                  <button id="btn-graph-clear-hl" class="btn btn-ghost btn-sm" type="button">Clear Highlight</button>
+                </div>
+              </div>
+              <div class="canvas-stage graph-stage">
+                <canvas id="canvas-entity-graph" class="lab-canvas" height="440" aria-label="Interactive force-directed entity graph"></canvas>
+                <div id="graph-hover-tip" class="graph-tooltip" hidden></div>
+              </div>
+            </div>
+
+            <aside class="card graph-inspector-card" aria-label="Selected node inspector">
+              <div class="card-head">
+                <h2 class="card-title">Node &amp; Anchor Inspector</h2>
+                <span class="tag tag-neutral" id="graph-sel-type">None</span>
+              </div>
+              <div id="graph-node-detail" class="inspector-body">
+                <p class="muted-note">Click any node in the graph to inspect its ontology class and connected triples, or run a GQL query below to highlight live hits.</p>
+                <div class="explainer-box">
+                  <div class="explainer-title">Anchor-First Retrieval</div>
+                  <p>Foundry IQ anchors natural language to typed ontology entities first, executes bounded GQL hops (<span class="mono">Department → Policy → ProgramOrRule → Role/Location</span>), and optionally hydrates source document snippets.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Live GQL + Multi-hop KB Retrieve -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Live GQL Runner</h2>
+                  <p class="card-sub"><span class="mono">POST /api/graph/gql</span> · auto-highlights returned entities</p>
+                </div>
+                <select id="gql-preset" class="input-compact" aria-label="GQL query presets">
+                  <option value="MATCH (d:Department)-[r1]->(p:Policy)-[r2]->(rule:ProgramOrRule) WHERE r1.predicate = 'ownsPolicy' AND r2.predicate = 'definesRule' RETURN d.name AS department, p.name AS policy, rule.name AS rule LIMIT 15">Dept → Policy → Rule</option>
+                  <option value="MATCH (rule:ProgramOrRule)-[r]->(loc:Location) WHERE r.predicate = 'appliesInLocation' RETURN rule.name AS rule, loc.name AS location LIMIT 15">Rules by Location</option>
+                  <option value="MATCH (rule:ProgramOrRule)-[r]->(role:Role) WHERE r.predicate = 'appliesToRole' RETURN rule.name AS rule, role.name AS role LIMIT 15">Rules by Role</option>
+                </select>
+              </div>
+              <form id="form-graph-gql" class="stack-form">
+                <textarea id="gql-input" class="code-input mono" rows="3" aria-label="GQL query">MATCH (d:Department)-[r1]->(p:Policy)-[r2]->(rule:ProgramOrRule) WHERE r1.predicate = 'ownsPolicy' AND r2.predicate = 'definesRule' RETURN d.name AS department, p.name AS policy, rule.name AS rule LIMIT 15</textarea>
+                <div class="row-between">
+                  <div class="provenance-group" role="group" aria-label="Provenance mode">
+                    <span class="field-label">Provenance:</span>
+                    <label class="radio-chip"><input type="radio" name="gql-prov" value="none" /> none</label>
+                    <label class="radio-chip"><input type="radio" name="gql-prov" value="ids" /> ids</label>
+                    <label class="radio-chip"><input type="radio" name="gql-prov" value="hydrate" checked /> hydrate</label>
+                  </div>
+                  <button id="btn-gql-run" class="btn btn-primary" type="submit">Execute GQL</button>
+                </div>
+              </form>
+              <div id="gql-results" class="results-pane compact-scroll"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Multi-Hop Graph KB Retrieve</h2>
+                  <p class="card-sub"><span class="mono">POST /api/graph/retrieve</span> · natural language → generated GQL</p>
+                </div>
+              </div>
+              <form id="form-graph-retrieve" class="control-bar">
+                <label class="field field-grow">
+                  <span class="field-label">Multi-Hop Question</span>
+                  <input id="graph-kb-query" class="input" type="text" value="Which policies owned by HR define rules that apply to remote employees?" required />
+                </label>
+                <button id="btn-graph-kb-run" class="btn btn-primary" type="submit">Retrieve</button>
+              </form>
+              <div id="graph-kb-results" class="results-pane compact-scroll">
+                <div class="empty-hint">Submit a multi-hop question to see the planner's generated GQL and hydrated evidence.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: TOPIC GRAPH -->
+        <section id="sec-topic" class="lab-section" data-section="topic">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">06 / TOPIC GRAPH DIVERSITY GATE <span class="tag tag-amber">PREVIEW</span></div>
+              <h1 class="section-title">Topic Diversity Simulator &amp; 3-Way Live Comparison</h1>
+              <p class="section-lead">
+                Prevent top-K vector search from collapsing onto a single redundant topic cluster. Compare
+                <span class="mono">none</span> vs <span class="mono">balanced</span> vs <span class="mono">diverse</span> live.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Interactive Diversity-Gate Simulator</h2>
+                <p class="card-sub">Adjust <span class="mono">diversityFactor</span> to watch the gate spread selections across topic clusters.</p>
+              </div>
+              <div class="readout-pill">
+                <span class="readout-k">Simulated Unique Topics</span>
+                <span class="readout-v mono sig-violet" id="topic-sim-unique">—</span>
+              </div>
+            </div>
+            <div class="canvas-stage">
+              <canvas id="canvas-topic-sim" class="lab-canvas" height="210" aria-label="Topic diversity gate simulation"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Live 3-Way Topic Graph Comparison</h2>
+                <p class="card-sub"><span class="mono">POST /api/topic-graph/compare</span> · color-coded by nearest topic centroid</p>
+              </div>
+            </div>
+            <form id="form-topic-compare" class="control-bar">
+              <label class="field field-grow">
+                <span class="field-label">Query</span>
+                <input id="topic-query" class="input" type="text" value="employee benefits, leave, security, and workplace policies" required />
+              </label>
+              <label class="field field-sm">
+                <span class="field-label">Top K: <strong class="mono" id="topic-k-val">6</strong></span>
+                <input id="topic-k" type="range" min="3" max="12" value="6" />
+              </label>
+              <label class="field field-sm">
+                <span class="field-label">Diversity: <strong class="mono" id="topic-df-val">0.60</strong></span>
+                <input id="topic-df" type="range" min="0.1" max="1.0" step="0.05" value="0.6" />
+              </label>
+              <button id="btn-topic-run" class="btn btn-primary" type="submit">Run 3-Way Compare</button>
+            </form>
+            <div id="topic-compare-grid" class="compare-grid-3"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: 2-USER SECURITY-TRIMMED AGENT -->
+        <section id="sec-agent" class="lab-section" data-section="agent">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">07 / PER-USER ENTRA SECURITY TRIMMING <span class="tag tag-amber">PREVIEW</span></div>
+              <h1 class="section-title">2-User Security-Trimmed Foundry Agent Race</h1>
+              <p class="section-lead">
+                Sign in two distinct Entra identities (or use az CLI / device code / paste JWT) and dispatch the exact
+                same prompt simultaneously to observe live per-user ACL trimming.
+              </p>
+            </div>
+          </div>
+
+          <!-- Animated ACL Pass / Block Pipeline -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Live ACL Pass / Block Pipeline</h2>
+                <p class="card-sub">Visualizes <span class="mono">structured_inputs.search_auth_token</span> enforcement per user slot.</p>
+              </div>
+              <span class="tag tag-neutral mono" id="acl-pipeline-status">Idle</span>
+            </div>
+            <div class="canvas-stage">
+              <canvas id="canvas-acl-pipeline" class="lab-canvas" height="175" aria-label="Animated dual-user ACL pass and block pipeline"></canvas>
+            </div>
+          </div>
+
+          <!-- Dual User Auth Cards -->
+          <div class="grid-2">
+            <div class="card user-card" id="card-userA">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">User A (Slot A)</h2>
+                  <p class="card-sub mono" id="userA-identity">Signed out</p>
+                </div>
+                <span class="tag tag-neutral" id="userA-badge">SIGNED OUT</span>
+              </div>
+              <div class="btn-group wrap">
+                <button class="btn btn-secondary btn-sm" type="button" data-auth-action="az-cli" data-slot="userA">Use az CLI Token</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-auth-action="device-code" data-slot="userA">Device Code</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-auth-action="paste" data-slot="userA">Paste JWT</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-auth-action="sign-out" data-slot="userA">Sign Out</button>
+              </div>
+              <div id="userA-flow" class="auth-flow-box" hidden></div>
+            </div>
+
+            <div class="card user-card" id="card-userB">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">User B (Slot B)</h2>
+                  <p class="card-sub mono" id="userB-identity">Signed out</p>
+                </div>
+                <span class="tag tag-neutral" id="userB-badge">SIGNED OUT</span>
+              </div>
+              <div class="btn-group wrap">
+                <button class="btn btn-secondary btn-sm" type="button" data-auth-action="az-cli" data-slot="userB">Use az CLI Token</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-auth-action="device-code" data-slot="userB">Device Code</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-auth-action="paste" data-slot="userB">Paste JWT</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-auth-action="sign-out" data-slot="userB">Sign Out</button>
+              </div>
+              <div id="userB-flow" class="auth-flow-box" hidden></div>
+            </div>
+          </div>
+
+          <!-- Prompt & Side-by-Side Race Results -->
+          <div class="card">
+            <form id="form-agent-compare" class="control-bar">
+              <label class="field field-grow">
+                <span class="field-label">Shared Prompt (Dispatched in Parallel to User A &amp; User B)</span>
+                <input id="agent-prompt" class="input" type="text" value="Summarize confidential executive compensation or restricted SharePoint documents I can access." required />
+              </label>
+              <button id="btn-agent-run" class="btn btn-primary" type="submit">Run Split-Screen Race</button>
+            </form>
+
+            <div class="grid-2 agent-race-grid">
+              <div class="race-lane">
+                <div class="race-lane-head">
+                  <span class="fw-600">User A Response</span>
+                  <span class="mono muted" id="race-lat-userA">—</span>
+                </div>
+                <div id="race-out-userA" class="race-body">Sign in User A and run the race to observe grounded response &amp; MCP tool calls.</div>
+              </div>
+              <div class="race-lane">
+                <div class="race-lane-head">
+                  <span class="fw-600">User B Response</span>
+                  <span class="mono muted" id="race-lat-userB">—</span>
+                </div>
+                <div id="race-out-userB" class="race-body">Sign in User B and run the race to observe security-trimmed differences.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 8: SCALING & SERVERLESS -->
+        <section id="sec-scaling" class="lab-section" data-section="scaling">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">08 / CAPACITY ENGINEERING &amp; COST MODEL <span class="tag tag-amber">SERVERLESS PREVIEW</span></div>
+              <h1 class="section-title">Dedicated (R × P) Topology vs Serverless CU/h</h1>
+              <p class="section-lead">
+                Model Search Units (<span class="mono">Replicas × Partitions</span>), replica SLA guarantees, and
+                Serverless compute elasticity (0 CU/h after ~10 min idle; storage GB/mo remains billed).
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Dedicated R x P Topology -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Dedicated Search Units (R × P)</h2>
+                  <p class="card-sub">Copy of P1 / P2 across Replicas for QPS &amp; High Availability.</p>
+                </div>
+                <span class="tag tag-cobalt mono" id="scale-su-badge">2 SU</span>
+              </div>
+              <div class="control-bar compact-bar">
+                <label class="field field-sm">
+                  <span class="field-label">Replicas (R): <strong class="mono" id="scale-r-val">2</strong></span>
+                  <input id="scale-r" type="range" min="1" max="6" value="2" />
+                </label>
+                <label class="field field-sm">
+                  <span class="field-label">Partitions (P): <strong class="mono" id="scale-p-val">2</strong></span>
+                  <input id="scale-p" type="range" min="1" max="4" value="2" />
+                </label>
+              </div>
+              <div id="scale-sla-strip" class="sla-strip"></div>
+              <div id="scale-grid-viz" class="rp-grid-viz" aria-label="Replicas by Partitions topology grid"></div>
+            </div>
+
+            <!-- Serverless CU/h Calculator & Curve -->
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Serverless CU/h Elasticity Curve</h2>
+                  <p class="card-sub">Compute drops to <strong>0 CU/h</strong> after ~10 min idle; storage GB/mo stays billed.</p>
+                </div>
+                <span class="tag tag-amber">PREVIEW</span>
+              </div>
+              <div class="control-bar compact-bar">
+                <label class="field field-sm">
+                  <span class="field-label">Active hrs/day: <strong class="mono" id="sv-hrs-val">6 h</strong></span>
+                  <input id="sv-hrs" type="range" min="1" max="24" value="6" />
+                </label>
+                <label class="field field-sm">
+                  <span class="field-label">Peak CU: <strong class="mono" id="sv-cu-val">4 CU</strong></span>
+                  <input id="sv-cu" type="range" min="1" max="16" value="4" />
+                </label>
+                <label class="field field-sm">
+                  <span class="field-label">Index GB: <strong class="mono" id="sv-gb-val">25 GB</strong></span>
+                  <input id="sv-gb" type="range" min="5" max="200" step="5" value="25" />
+                </label>
+              </div>
+              <div class="canvas-stage">
+                <canvas id="canvas-scaling-curve" class="lab-canvas" height="200" aria-label="Dedicated vs Serverless CU/h demand curve"></canvas>
+              </div>
+              <div id="sv-summary" class="kv-grid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Persistent Collapsible Bottom Azure REST Wire-Trace Ribbon -->
+    <aside id="wire-ribbon" class="wire-ribbon is-collapsed" aria-label="Azure REST Wire-Trace Ribbon">
+      <div class="wire-bar">
+        <button id="btn-wire-bar-toggle" class="wire-toggle-hit" type="button" aria-expanded="false">
+          <span class="wire-chevron" aria-hidden="true">▲</span>
+          <span class="wire-title">Azure REST Wire-Trace</span>
+          <span class="tag tag-cobalt mono" id="wire-latest-method">IDLE</span>
+          <span class="wire-latest-url mono" id="wire-latest-url">No calls captured yet</span>
+          <span class="wire-latest-lat mono" id="wire-latest-lat"></span>
+        </button>
+        <div class="wire-bar-actions">
+          <button id="btn-wire-clear" class="btn btn-ghost btn-xs" type="button">Clear</button>
+        </div>
+      </div>
+      <div class="wire-body" id="wire-body">
+        <div class="wire-list" id="wire-list" role="listbox" aria-label="Captured HTTP requests"></div>
+        <div class="wire-detail" id="wire-detail">
+          <div class="empty-hint">Select a captured call on the left to inspect its Azure REST request and response JSON.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="./wire.js"></script>
+  <script src="./canvases.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

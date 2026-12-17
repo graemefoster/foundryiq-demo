@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foundry IQ — Live 45-Minute Demo</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f172a;
+      --accent-2: #6d28d9;
+      --green: #15803d;
+      --amber: #b45309;
+      --pink: #be185d;
+      --red: #dc2626;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill.accent { color: var(--accent); border-color: rgba(56,189,248,0.4); }
+    .pill.green { color: var(--green); border-color: rgba(52,211,153,0.4); }
+    .pill.amber { color: var(--amber); border-color: rgba(251,191,36,0.4); }
+    .pill.red { color: var(--red); border-color: rgba(248,113,113,0.4); }
+
+    nav.tabs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 24px 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    nav.tabs button {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    nav.tabs button.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    main { width: 100%; max-width: none; margin: 0; padding: 16px 24px 28px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .segmented button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .segmented button.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .slide-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      min-height: calc(100vh - 175px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .slide-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .slide-title {
+      margin: 4px 0 6px;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--text);
+    }
+    .slide-sub {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 1080px;
+    }
+    .diagram-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .diagram-stage svg { width: 100%; height: auto; max-height: calc(100vh - 300px); display: block; }
+    .slide-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .point-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+    }
+    .point-box > strong { color: var(--text); display: block; margin-bottom: 3px; font-size: 14px; }
+    .point-box span { color: var(--muted); }
+
+    @keyframes dashFlow { to { stroke-dashoffset: -36; } }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    .flow-line { stroke-dasharray: 8 10; animation: dashFlow 1.4s linear infinite; }
+    .pulse-node { transform-box: fill-box; transform-origin: center; animation: pulseGlow 2.4s ease-in-out infinite; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 18px; }
+    .card h3 { margin: 0 0 10px; font-size: 15px; color: var(--accent); }
+    .muted { color: var(--muted); font-size: 13px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .fill-tall { height: calc(100vh - 385px); min-height: 400px; overflow-y: auto; }
+    .fill-medium { height: calc(100vh - 440px); min-height: 340px; overflow-y: auto; }
+    @media (max-width: 1080px) { .grid-4, .slide-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .grid-2, .grid-4, .slide-points { grid-template-columns: 1fr; } }
+
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input[type="text"], textarea, select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input[type="text"], textarea { width: 100%; }
+    button.btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #0f172a;
+      border-radius: 8px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.btn:hover { background: #1e293b; border-color: #1e293b; }
+    button.btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.btn.secondary:hover { border-color: var(--border-strong); background: #e2e8f0; }
+    button.btn:disabled { opacity: 0.5; cursor: wait; }
+    .preset-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .preset-chip:hover { border-color: var(--border-strong); color: #0f172a; background: #e2e8f0; }
+    pre {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow: auto;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #334155;
+    }
+    .jk { color: #1d4ed8; font-weight: 600; }
+    .js { color: #15803d; }
+    .jn { color: #b45309; }
+    .jb { color: #6d28d9; font-weight: 600; }
+    .jnull { color: #dc2626; font-style: italic; }
+    .metric { font-size: 24px; font-weight: 800; color: var(--text); }
+    .metric-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .hit {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 12.5px;
+    }
+    .hit-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; }
+    .answer-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-size: 14.5px;
+      min-height: calc(100vh - 490px);
+    }
+    .stage {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    a.portal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #334155;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    a.portal-btn:hover { border-color: var(--border-strong); color: #0f172a; background: #e2e8f0; }
+    .code-box {
+      background: #f8fafc;
+      border: 1px dashed var(--amber);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .view-hidden { display: none !important; }
+    #api-drawer {
+      position: fixed;
+      top: 56px;
+      right: 0;
+      bottom: 0;
+      width: 500px;
+      max-width: 92vw;
+      background: var(--surface);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -8px 0 28px rgba(15,23,42,0.10);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 18px;
+      gap: 12px;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+    }
+    #api-drawer.open { transform: translateX(0); }
+    #api-drawer pre { flex: 1; max-height: none; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Foundry IQ Live Demo</h1>
+      <span id="hdr-search" class="pill accent">Search: loading...</span>
+      <span id="hdr-agent" class="pill green">Agent: loading...</span>
+    </div>
+    <div class="row">
+      <a id="link-rg" class="portal-btn" target="_blank" href="#">Resource Group ↗</a>
+      <a id="link-search" class="portal-btn" target="_blank" href="#">Foundry IQ Overview ↗</a>
+      <a id="link-skillsets" class="portal-btn" target="_blank" href="#">Skillsets ↗</a>
+      <a id="link-indexers" class="portal-btn" target="_blank" href="#">Indexers ↗</a>
+      <a id="link-indexes" class="portal-btn" target="_blank" href="#">Indexes ↗</a>
+      <a id="link-foundry" class="portal-btn" target="_blank" href="#">Microsoft Foundry ↗</a>
+      <button id="btn-api-drawer" class="btn secondary" style="padding:6px 12px; font-size:12px;" onclick="toggleApiDrawer()">{ } API Inspector</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="active" data-tab="act0">0. Overview</button>
+    <button data-tab="act1">1. Skills Pipeline</button>
+    <button data-tab="act2">2. Vector Hyperparameters</button>
+    <button data-tab="act3">3. Knowledge Bases &amp; SharePoint <span class="pill amber" style="font-size:10px;padding:1px 6px;margin-left:4px;">PREVIEW</span></button>
+    <button data-tab="act4">4. Entity Graph (GQL) <span class="pill amber" style="font-size:10px;padding:1px 6px;margin-left:4px;">PREVIEW</span></button>
+    <button data-tab="act4b">5. Topic Graph <span class="pill amber" style="font-size:10px;padding:1px 6px;margin-left:4px;">PREVIEW</span></button>
+    <button data-tab="act5">6. 2-User Security-Trimmed Agent <span class="pill amber" style="font-size:10px;padding:1px 6px;margin-left:4px;">PREVIEW</span></button>
+    <button data-tab="act6">7. Scaling &amp; Serverless</button>
+  </nav>
+
+  <main>
+    <!-- ACT 0: CLEAN OPENING AGENDA -->
+    <section id="act0" class="panel active">
+      <div class="slide-shell" style="justify-content:center; gap:26px;">
+        <div>
+          <div class="slide-kicker">45-Minute Walkthrough</div>
+          <h2 class="slide-title" style="font-size:36px;">Foundry IQ Demo</h2>
+          <p class="slide-sub" style="font-size:16px;">A practical walkthrough of how Foundry IQ indexes documents, tunes vector search, combines multiple knowledge sources (including SharePoint), builds knowledge graphs, and enforces per-user permissions in a Foundry agent.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px;">
+          <div class="point-box" style="cursor:pointer; padding:18px;" onclick="switchTab('act1')">
+            <div class="slide-kicker" style="margin-bottom:6px;">01 · 0–6 min</div>
+            <strong style="font-size:15px; margin-bottom:6px;">Skills Pipeline</strong>
+            <span>Blob, OneLake (S3/GCS shortcuts on F0) &amp; keyless chunking, 3072d embeddings, and 1-to-many index projections.</span>
+          </div>
+          <div class="point-box" style="cursor:pointer; padding:18px;" onclick="switchTab('act2')">
+            <div class="slide-kicker" style="margin-bottom:6px;">02 · 6–15 min</div>
+            <strong style="font-size:15px; margin-bottom:6px;">Vector Hyperparameters</strong>
+            <span><code>exhaustiveKnn</code> vs. <code>HNSW</code>, Scalar <code>int8</code> &amp; Binary <code>1-bit</code> quantization, disk rescoring, and Hybrid BM25 + RRF.</span>
+          </div>
+          <div class="point-box" style="cursor:pointer; padding:18px;" onclick="switchTab('act3')">
+            <div class="slide-kicker" style="margin-bottom:6px;">03 · 15–23 min</div>
+            <strong style="font-size:15px; margin-bottom:6px;">Knowledge Bases &amp; SharePoint</strong>
+            <span>1 index vs. many sources, Fabric IQ / Ontology &amp; SharePoint ecosystem, Remote SharePoint ACLs, and Microsoft Retriever 1.</span>
+          </div>
+          <div class="point-box" style="cursor:pointer; padding:18px;" onclick="switchTab('act4')">
+            <div class="slide-kicker" style="margin-bottom:6px;">04 · 23–30 min</div>
+            <strong style="font-size:15px; margin-bottom:6px;">Entity Graph (GQL)</strong>
+            <span>Schema-first JSON-LD ontology, NL → Auto-GQL &amp; Direct GQL, edge-level chunk hydration, and incremental updates.</span>
+          </div>
+          <div class="point-box" style="cursor:pointer; padding:18px;" onclick="switchTab('act4b')">
+            <div class="slide-kicker" style="margin-bottom:6px;">05 · 30–34 min</div>
+            <strong style="font-size:15px; margin-bottom:6px;">Topic Graph</strong>
+            <span>Broad theme diversity across an oversampled vector pool using topic centroids and round-robin sampling — no ontology needed.</span>
+          </div>
+          <div class="point-box" style="cursor:pointer; padding:18px;" onclick="switchTab('act5')">
+            <div class="slide-kicker" style="margin-bottom:6px;">06 · 34–41 min</div>
+            <strong style="font-size:15px; margin-bottom:6px;">2-User Security-Trimmed Agent</strong>
+            <span>Two users, one <code>gpt-5.6-luna</code> Foundry Prompt Agent + MCP — live SharePoint ACL trimming side-by-side.</span>
+          </div>
+          <div class="point-box" style="cursor:pointer; padding:18px;" onclick="switchTab('act6')">
+            <div class="slide-kicker" style="margin-bottom:6px;">07 · 41–45 min</div>
+            <strong style="font-size:15px; margin-bottom:6px;">Scaling &amp; Serverless</strong>
+            <span>Dedicated Search Units (<code>Replicas × Partitions</code>, HNSW sharding &amp; HA SLAs) vs. the consumption-based <strong>Serverless</strong> SKU.</span>
+          </div>
+          <div class="point-box" style="padding:18px;">
+            <div class="slide-kicker" style="margin-bottom:6px;">08 · 45–60 min</div>
+            <strong style="font-size:15px; margin-bottom:6px;">Q&amp;A &amp; Portal Deep Dive</strong>
+            <span>Open discussion on index topology, Fabric IQ + Foundry IQ, cost modeling, security boundaries, and production patterns.</span>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content:space-between; border-top:1px solid var(--border); padding-top:18px;">
+          <div class="row">
+            <span class="muted" style="font-weight:600;">Demo Corpus:</span>
+            <span class="pill">12 Contoso Policy Docs (Azure Blob → Search)</span>
+            <span class="pill">1,232 Benchmark Chunks (4 Vector Indexes)</span>
+            <span class="pill">2 Live SharePoint Docs (All-Staff vs. Project Meridian)</span>
+          </div>
+          <button class="btn" onclick="switchTab('act1')">Start: Skills Pipeline →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 1 -->
+    <section id="act1" class="panel">
+      <div class="mode-bar">
+        <div class="segmented">
+          <button id="btn-act1-story" class="active" onclick="setMode('act1','story')">Explainer</button>
+          <button id="btn-act1-demo" onclick="setMode('act1','demo')">Live Demo</button>
+        </div>
+        <div class="row">
+          <a id="a1-link-ds" class="portal-btn" target="_blank" href="#">Portal: Data Sources ↗</a>
+          <a id="a1-link-skillset" class="portal-btn" target="_blank" href="#">Portal: Skillsets ↗</a>
+          <a id="a1-link-indexer" class="portal-btn" target="_blank" href="#">Portal: Indexers ↗</a>
+        </div>
+      </div>
+
+      <div id="act1-story"></div>
+      
+
+      <div id="act1-demo" class="view-hidden">
+        <div class="card">
+          <div class="row" style="justify-content: space-between;">
+            <div>
+              <h2>Live Skills Pipeline — <code>contoso-policies-indexer</code></h2>
+              <div class="muted">Blob Storage → SplitSkill (900 chars, 150 overlap) → AzureOpenAIEmbeddingSkill (3072d) → Index Projections</div>
+            </div>
+            <button class="btn secondary" onclick="loadSkillsOverview()">Refresh Live Status</button>
+          </div>
+          <div id="skills-kpis" class="grid-4" style="margin-top: 12px;"></div>
+        </div>
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0;">
+            <h3>Sample Indexed Chunks</h3>
+            <div id="skills-chunks" class="fill-tall">Loading...</div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <h3>Live Skillset Definition (JSON)</h3>
+            <pre id="skills-json" class="fill-tall">Loading...</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2 -->
+    <section id="act2" class="panel">
+      <div class="mode-bar">
+        <div class="segmented">
+          <button id="btn-act2-story" class="active" onclick="setMode('act2','story')">Explainer</button>
+          <button id="btn-act2-demo" onclick="setMode('act2','demo')">Live Demo</button>
+        </div>
+        <div class="row">
+          <a class="portal-btn" target="_blank" href="https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-quantization">Docs: Quantization &amp; Rescoring ↗</a>
+          <a id="a2-link-indexes" class="portal-btn" target="_blank" href="#">Portal: Compare 4 Indexes ↗</a>
+        </div>
+      </div>
+
+      <div id="act2-story"></div>
+      
+
+      <div id="act2-demo" class="view-hidden">
+        <div class="card">
+          <div class="row" style="justify-content: space-between;">
+            <div>
+              <h2>Live 4-Way Vector Hyperparameter &amp; Quantization Lab</h2>
+              <div class="muted">Querying 4 indexes holding identical 3072-dim embeddings simultaneously and computing live Recall@K against <code>exhaustiveKnn</code>.</div>
+            </div>
+            <button class="btn secondary" onclick="loadVectorStats()">Refresh Index Stats</button>
+          </div>
+          <div id="vector-stats-grid" class="grid-4" style="margin-top: 14px;"></div>
+        </div>
+        <div class="card">
+          <div class="row" style="margin-bottom: 10px;">
+            <span class="muted">Presets:</span>
+            <button class="preset-chip" onclick="setVecQuery('What is the nightly hotel cap in Sydney and when can I fly business class?')">Travel &amp; Business Class</button>
+            <button class="preset-chip" onclick="setVecQuery('How many weeks of paid parental leave and gradual ramp do new parents get?')">Parental Leave</button>
+            <button class="preset-chip" onclick="setVecQuery('When should we use binary quantization vs scalar quantization for vector search?')">Quantization Standard</button>
+            <button class="preset-chip" onclick="setVecQuery('What are the SEV-0 incident response SLA and postmortem timelines?')">SEV-0 Incident Runbook</button>
+          </div>
+          <div class="row" style="gap: 14px;">
+            <div style="flex: 1; min-width: 280px;">
+              <input id="vec-query" type="text" value="What is the nightly hotel cap in Sydney and when can I fly business class?" />
+            </div>
+            <label class="muted">k: <strong id="lbl-k">5</strong>
+              <input id="vec-k" type="range" min="3" max="12" value="5" oninput="document.getElementById('lbl-k').textContent=this.value" />
+            </label>
+            <label class="muted">Oversampling: <strong id="lbl-over">4</strong>x
+              <input id="vec-over" type="range" min="1" max="15" value="4" oninput="document.getElementById('lbl-over').textContent=this.value" />
+            </label>
+            <label class="muted" style="display:flex;align-items:center;gap:6px;">
+              <input id="vec-hybrid" type="checkbox" /> Hybrid (BM25 + Vector)
+            </label>
+            <button id="btn-vec-run" class="btn" onclick="runVectorCompare()">Run 4-Way Benchmark</button>
+          </div>
+        </div>
+        <div id="vector-results-grid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- ACT 3 -->
+    <section id="act3" class="panel">
+      <div class="mode-bar">
+        <div class="segmented">
+          <button id="btn-act3-story" class="active" onclick="setMode('act3','story')">Explainer</button>
+          <button id="btn-act3-demo" onclick="setMode('act3','demo')">Live Demo</button>
+        </div>
+        <div class="row">
+          <a class="portal-btn" target="_blank" href="https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-use-microsoft-retriever">Docs: Retriever 1 ↗</a>
+          <a class="portal-btn" target="_blank" href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/microsoft-retriever-1-brings-sub-second-agentic-retrieval-to-foundry-iq/4573431">Blog: Retriever 1 Benchmarks ↗</a>
+          <a class="portal-btn" target="_blank" href="https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-sharepoint-remote">Docs: Remote SharePoint ↗</a>
+          <a id="a3-link-search" class="portal-btn" target="_blank" href="#">Portal: Foundry IQ Overview ↗</a>
+        </div>
+      </div>
+
+      <div id="act3-story"></div>
+      
+
+      <div id="act3-demo" class="view-hidden">
+        <div class="card">
+          <h2>Live Knowledge Base &amp; Agentic Retrieval Inspector (<code>contoso-enterprise-kb</code>)</h2>
+          <div id="kb-sources-grid" class="grid-2" style="margin-top: 12px;"></div>
+        </div>
+        <div class="card">
+          <div class="row" style="margin-bottom: 10px;">
+            <span class="muted">Try:</span>
+            <button class="preset-chip" onclick="document.getElementById('kb-query').value='What is our 2027 wellness stipend and what is the Sydney hotel cap?'">Cross-source (SharePoint + Policy Index)</button>
+            <button class="preset-chip" onclick="document.getElementById('kb-query').value='Summarize Project Meridian valuation, target close date, and executive retention pool.'">Confidential SharePoint (Project Meridian)</button>
+            <button class="preset-chip" onclick="document.getElementById('kb-query').value='Compare Contoso insider trading blackout rules with Project Meridian.'">Legal Policy + Confidential M&amp;A</button>
+          </div>
+          <div class="row" style="gap: 12px; margin-bottom: 12px;">
+            <div style="flex: 1; min-width: 280px;">
+              <input id="kb-query" type="text" value="What is our 2027 wellness stipend and what is the Sydney hotel cap?" />
+            </div>
+            <select id="kb-effort" title="australiaeast supports low effort with messages input">
+              <option value="low" selected>Reasoning: low (australiaeast)</option>
+            </select>
+            <select id="kb-user">
+              <option value="default">Identity: Current az login</option>
+              <option value="userA">Identity: User A</option>
+              <option value="userB">Identity: User B</option>
+            </select>
+            <label class="muted"><input id="kb-use-search" type="checkbox" checked /> Policy Index</label>
+            <label class="muted"><input id="kb-use-sp" type="checkbox" checked /> Remote SharePoint</label>
+            <button id="btn-kb-run" class="btn" onclick="runKBRetrieve()">Run Agentic Retrieve</button>
+          </div>
+          <div class="row" style="justify-content:space-between; background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:8px 12px; margin-bottom:12px;">
+            <div class="row">
+              <span class="muted" style="font-weight:600;">Demo Identities:</span>
+              <span id="kb-badge-userA" class="pill">User A: Signed out</span>
+              <button class="btn secondary" style="padding:4px 10px; font-size:12px;" onclick="useAzCli('userA')">Use az login (User A)</button>
+              <span id="kb-badge-userB" class="pill">User B: Signed out</span>
+              <button class="btn secondary" style="padding:4px 10px; font-size:12px;" onclick="startDeviceCode('userB')">Sign in User B (Device Code)</button>
+            </div>
+          </div>
+          <div id="kb-flow-userB" style="margin-bottom:10px;"></div>
+          <div class="grid-2">
+            <div>
+              <h3>Agentic Activity &amp; Query Plan</h3>
+              <pre id="kb-activity" class="fill-medium">Run a query to inspect LLM query decomposition, subquery fan-out, and timing...</pre>
+            </div>
+            <div>
+              <h3>Retrieved References &amp; Extractive Data (Auto-Expanded JSON)</h3>
+              <pre id="kb-refs" class="fill-medium">Run a query to inspect references and citations...</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4 -->
+    <section id="act4" class="panel">
+      <div class="mode-bar">
+        <div class="segmented">
+          <button id="btn-act4-story" class="active" onclick="setMode('act4','story')">Explainer</button>
+          <button id="btn-act4-demo" onclick="setMode('act4','demo')">Live Demo</button>
+        </div>
+        <div class="row">
+          <a class="portal-btn" target="_blank" href="https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-entity-graph">Docs: Entity Graph &amp; GQL ↗</a>
+          <a id="a4-link-indexes" class="portal-btn" target="_blank" href="#">Portal: Managed Graph Index ↗</a>
+        </div>
+      </div>
+
+      <div id="act4-story"></div>
+      
+
+      <div id="act4-demo" class="view-hidden">
+        <div class="card">
+          <div class="row" style="justify-content: space-between;">
+            <div>
+              <h2>Live Entity Graph — <code>contoso-policy-graph-ks-graph-index</code></h2>
+              <div class="muted">Extracted from our 12 Contoso policy blobs via <code>gpt-5.6-luna</code> + schema-first JSON-LD ontology.</div>
+            </div>
+            <div class="row">
+              <button class="btn secondary" onclick="toggleOntologyView()">Toggle JSON-LD Ontology</button>
+              <button class="btn secondary" onclick="loadGraphOverview()">Refresh Graph</button>
+            </div>
+          </div>
+          <div id="kg-kpis" class="grid-4" style="margin-top: 12px;"></div>
+        </div>
+
+        <div id="kg-ontology-card" class="card" style="display:none;">
+          <h3>Schema-First JSON-LD Ontology (data/ontology.json)</h3>
+          <pre id="kg-ontology-json" style="max-height: 360px;">Loading...</pre>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+            <div class="row">
+              <h3 style="margin:0;">Live Connected Entity Subgraph (Top Multi-Hop Hubs)</h3>
+              <span class="pill" style="color:#2563eb;border-color:rgba(56,189,248,0.4);">● Department</span>
+              <span class="pill" style="color:#6d28d9;border-color:rgba(129,140,248,0.4);">● Policy</span>
+              <span class="pill" style="color:#15803d;border-color:rgba(52,211,153,0.4);">● ProgramOrRule</span>
+              <span class="pill" style="color:#b45309;border-color:rgba(251,191,36,0.4);">● Role</span>
+              <span class="pill" style="color:#be185d;border-color:rgba(244,114,182,0.4);">● Location</span>
+            </div>
+            <span id="kg-selected-info" class="muted">Click any node to highlight its relationships</span>
+          </div>
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; overflow:hidden;">
+            <svg id="kg-svg" width="100%" height="440" viewBox="0 0 1320 440" style="display:block;"></svg>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0;">
+            <h3>Natural-Language Multi-Hop Retrieve (<code>contoso-graph-kb</code> → Auto-GQL)</h3>
+            <div class="row" style="margin-bottom: 10px;">
+              <button class="preset-chip" onclick="runGraphRetrievePreset('Which policies define rules or caps that apply in Sydney or London?')">Rules in Sydney / London</button>
+              <button class="preset-chip" onclick="runGraphRetrievePreset('Which departments own policies that define programs applying to Full-Time Employees or Senior Directors?')">Dept → Policy → Role (3-hop)</button>
+              <button class="preset-chip" onclick="runGraphRetrievePreset('Which roles must approve or are governed by vendor procurement and incident response rules?')">Roles &amp; Approvals</button>
+            </div>
+            <div class="row" style="margin-bottom: 10px;">
+              <div style="flex:1;"><input id="kg-nl-query" type="text" value="Which policies define rules or caps that apply in Sydney or London?" /></div>
+              <button id="btn-kg-nl" class="btn" onclick="runGraphRetrieve()">Ask Graph KB</button>
+            </div>
+            <div id="kg-generated-gql" class="muted" style="margin-bottom:8px;"></div>
+            <pre id="kg-nl-output" style="height: 320px;">Run a natural-language question to see the LLM-generated GQL + hydrated provenance (auto-expanded JSON)...</pre>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <h3>Direct GQL Query Console (<code>search.graph</code>)</h3>
+            <div class="row" style="margin-bottom: 10px;">
+              <button class="preset-chip" onclick="setGqlPreset('MATCH (p:Policy)-[r1]->(rule:ProgramOrRule)-[r2]->(loc:Location) WHERE r1.predicate = \'definesRule\' AND r2.predicate = \'appliesInLocation\' RETURN p.name AS policy, rule.name AS rule, loc.name AS location LIMIT 20')">Policy → Rule → Location</button>
+              <button class="preset-chip" onclick="setGqlPreset('MATCH (d:Department)-[r1]->(p:Policy)-[r2]->(rule:ProgramOrRule) WHERE r1.predicate = \'ownsPolicy\' AND r2.predicate = \'definesRule\' RETURN d.name AS department, p.name AS policy, rule.name AS rule LIMIT 25')">Dept → Policy → Rule</button>
+              <button class="preset-chip" onclick="setGqlPreset('MATCH (p:Policy)-[r1]->(rule:ProgramOrRule)-[r2]->(role:Role) WHERE r1.predicate = \'definesRule\' AND r2.predicate = \'appliesToRole\' RETURN p.name AS policy, rule.name AS rule, role.name AS role LIMIT 25')">Policy → Rule → Role</button>
+            </div>
+            <textarea id="kg-gql-input" rows="3" style="margin-bottom:10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px;">MATCH (p:Policy)-[r1]->(rule:ProgramOrRule)-[r2]->(loc:Location) WHERE r1.predicate = 'definesRule' AND r2.predicate = 'appliesInLocation' RETURN p.name AS policy, rule.name AS rule, loc.name AS location LIMIT 20</textarea>
+            <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+              <label class="muted"><input id="kg-gql-hydrate" type="checkbox" checked /> Hydrate source chunk provenance</label>
+              <button id="btn-kg-gql" class="btn" onclick="runDirectGql()">Run GQL</button>
+            </div>
+            <pre id="kg-gql-output" style="height: 265px;">Run a GQL traversal against the managed graph index...</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4B: TOPIC GRAPH (STANDALONE) -->
+    <section id="act4b" class="panel">
+      <div class="mode-bar">
+        <div class="segmented">
+          <button id="btn-act4b-story" class="active" onclick="setMode('act4b','story')">Explainer</button>
+          <button id="btn-act4b-demo" onclick="setMode('act4b','demo')">Live Demo</button>
+        </div>
+        <div class="row">
+          <a class="portal-btn" target="_blank" href="https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-topic-graph">Docs: Topic Graph Diversity ↗</a>
+          <a class="portal-btn" target="_blank" href="https://learn.microsoft.com/en-us/azure/search/knowledge-graph-features-overview">Docs: Topic vs. Entity Graph ↗</a>
+        </div>
+      </div>
+      <div id="act4b-story"></div>
+      <div id="act4b-demo" class="view-hidden">
+        <div class="card">
+          <h2>Live 3-Way Topic Graph Diversity Lab (<code>vec-hnsw-float32</code> → <code>contoso-topics</code>)</h2>
+          <div class="muted" style="margin-bottom:12px;">Runs the exact same vector query across 1,232 chunks with <code>topicGraph.kind = none</code> vs. <code>balanced (0.2)</code> vs. <code>diverse</code> using our 12 live topic centroids.</div>
+          <div class="row" style="margin-bottom:10px;">
+            <span class="muted">Presets:</span>
+            <button class="preset-chip" onclick="runTopicPreset('What are the main compliance, security, and operational policies across Contoso?')">Broad Compliance &amp; Ops</button>
+            <button class="preset-chip" onclick="runTopicPreset('What employee benefits, leave, stipends, and workplace perks does Contoso offer?')">Employee Benefits &amp; Perks</button>
+            <button class="preset-chip" onclick="runTopicPreset('What financial approval thresholds, travel caps, and cloud cost controls exist?')">Finance, Travel &amp; Cloud Costs</button>
+          </div>
+          <div class="row" style="gap:14px;">
+            <div style="flex:1; min-width:280px;">
+              <input id="tg-live-query" type="text" value="What are the main compliance, security, and operational policies across Contoso?" />
+            </div>
+            <label class="muted">k: <strong id="tg-lbl-k">6</strong>
+              <input id="tg-live-k" type="range" min="4" max="10" value="6" oninput="document.getElementById('tg-lbl-k').textContent=this.value" />
+            </label>
+            <label class="muted">diversityFactor: <strong id="tg-lbl-df">0.6</strong>
+              <input id="tg-live-df" type="range" min="0.1" max="1.0" step="0.1" value="0.6" oninput="document.getElementById('tg-lbl-df').textContent=this.value" />
+            </label>
+            <button id="btn-tg-run" class="btn" onclick="runTopicCompare()">Run 3-Way Topic Sampling</button>
+          </div>
+        </div>
+        <div id="tg-live-results" style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;"></div>
+      </div>
+    </section>
+
+    <!-- ACT 5 -->
+    <section id="act5" class="panel">
+      <div class="mode-bar">
+        <div class="segmented">
+          <button id="btn-act5-story" class="active" onclick="setMode('act5','story')">Explainer</button>
+          <button id="btn-act5-demo" onclick="setMode('act5','demo')">Live Demo</button>
+        </div>
+        <div class="row">
+          <a class="portal-btn" target="_blank" href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-connect">Docs: Foundry Agent MCP ↗</a>
+          <a id="a5-link-foundry" class="portal-btn" target="_blank" href="#">Portal: Microsoft Foundry Agent ↗</a>
+          <a id="a5-link-foundry-arm" class="portal-btn" target="_blank" href="#">Portal: Foundry Account ↗</a>
+        </div>
+      </div>
+
+      <div id="act5-story"></div>
+      
+
+      <div id="act5-demo" class="view-hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="row" style="justify-content: space-between;">
+              <h3>User A — Executive / Deal Team (Full Access)</h3>
+              <span id="badge-userA" class="pill">Signed out</span>
+            </div>
+            <div class="row" style="margin-top: 8px;">
+              <button class="btn secondary" onclick="useAzCli('userA')">Use Current az login</button>
+              <button class="btn secondary" onclick="startDeviceCode('userA')">Sign in (Device Code)</button>
+              <button class="btn secondary" onclick="signOut('userA')">Sign out</button>
+            </div>
+            <div id="flow-userA"></div>
+          </div>
+          <div class="card">
+            <div class="row" style="justify-content: space-between;">
+              <h3>User B — Standard Employee (Public Doc Only)</h3>
+              <span id="badge-userB" class="pill">Signed out</span>
+            </div>
+            <div class="row" style="margin-top: 8px;">
+              <button class="btn" onclick="startDeviceCode('userB')">Sign in User B (Device Code)</button>
+              <button class="btn secondary" onclick="signOut('userB')">Sign out</button>
+            </div>
+            <div id="flow-userB"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="margin-bottom: 10px;">
+            <span class="muted">Sample prompts:</span>
+            <button class="preset-chip" onclick="document.getElementById('agent-prompt').value='What are our 2027 employee benefits and wellness stipend, and what are the details and valuation of Project Meridian?'">2027 Benefits + Project Meridian (Best Demo!)</button>
+            <button class="preset-chip" onclick="document.getElementById('agent-prompt').value='What is the executive retention bonus pool for Project Meridian?'">Project Meridian Only</button>
+            <button class="preset-chip" onclick="document.getElementById('agent-prompt').value='What is our hybrid work schedule and Sydney hotel nightly cap?'">All-Staff Only (Both Should See)</button>
+          </div>
+          <div class="row" style="gap: 12px;">
+            <div style="flex: 1;">
+              <input id="agent-prompt" type="text" value="What are our 2027 employee benefits and wellness stipend, and what are the details and valuation of Project Meridian?" />
+            </div>
+            <button id="btn-agent-run" class="btn" onclick="runAgentCompare()">Ask Both Users Simultaneously</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0;">
+            <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
+              <h3>User A Response</h3>
+              <span id="meta-userA" class="pill">Waiting</span>
+            </div>
+            <div id="ans-userA" class="answer-box">Sign in User A and run the prompt...</div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
+              <h3>User B Response</h3>
+              <span id="meta-userB" class="pill">Waiting</span>
+            </div>
+            <div id="ans-userB" class="answer-box">Sign in User B (in an InPrivate window via Device Code) and run the prompt...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 6: SCALING & SERVERLESS -->
+    <section id="act6" class="panel">
+      <div class="mode-bar">
+        <div class="row">
+          <span class="pill green">GA</span>
+          <span class="muted">Dedicated (Search Units = Replicas × Partitions) vs. Serverless (Consumption CU/h + GB/mo)</span>
+        </div>
+        <div class="row">
+          <a class="portal-btn" target="_blank" href="https://learn.microsoft.com/en-us/azure/search/search-sku-tier">Docs: Pricing Models &amp; Tiers ↗</a>
+          <a class="portal-btn" target="_blank" href="https://learn.microsoft.com/en-us/azure/search/search-sku-manage-costs">Docs: Manage Costs ↗</a>
+        </div>
+      </div>
+      <div id="act6-story"></div>
+    </section>
+  </main>
+
+  <!-- RIGHT-HAND LIVE AZURE API INSPECTOR CALLOUT -->
+  <aside id="api-drawer">
+    <div class="row" style="justify-content:space-between;">
+      <div>
+        <strong style="font-size:14px;">Live Azure REST API Inspector</strong>
+        <div id="api-drawer-sub" class="muted" style="font-size:12px;">Run any Live Demo to inspect the exact Azure request &amp; response</div>
+      </div>
+      <button class="btn secondary" style="padding:4px 10px; font-size:12px;" onclick="toggleApiDrawer(false)">Close ✕</button>
+    </div>
+    <div id="api-drawer-endpoint" class="stage" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; word-break:break-all;">No live call captured yet.</div>
+    <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);">Request Headers &amp; Body → Azure</div>
+    <pre id="api-drawer-req" style="max-height:38vh;">Click any Live Demo button…</pre>
+    <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);">Response ← Azure</div>
+    <pre id="api-drawer-res">Response JSON will appear here…</pre>
+  </aside>
+
+  <script src="/static/visual-stories.js"></script>
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+    }
+    document.querySelectorAll('nav.tabs button').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function setMode(actId, mode) {
+      for (const m of ['story', 'slide', 'demo']) {
+        const panel = document.getElementById(`${actId}-${m}`);
+        const btn = document.getElementById(`btn-${actId}-${m}`);
+        if (panel) panel.classList.toggle('view-hidden', mode !== m);
+        if (btn) btn.classList.toggle('active', mode === m);
+      }
+    }
+
+    // Recursively parse stringified JSON blobs (e.g. response[].content[].text = "[{\"graphIndexName\":...}]")
+    function expandEmbeddedJson(val) {
+      if (typeof val === 'string') {
+        const t = val.trim();
+        if ((t.startsWith('{') && t.endsWith('}')) || (t.startsWith('[') && t.endsWith(']'))) {
+          try {
+            return expandEmbeddedJson(JSON.parse(t));
+          } catch { return val; }
+        }
+        return val;
+      }
+      if (Array.isArray(val)) return val.map(expandEmbeddedJson);
+      if (val && typeof val === 'object') {
+        const out = {};
+        for (const [k, v] of Object.entries(val)) out[k] = expandEmbeddedJson(v);
+        return out;
+      }
+      return val;
+    }
+
+    function prettyJson(obj) {
+      return JSON.stringify(expandEmbeddedJson(obj), null, 2);
+    }
+
+    function highlightJson(obj) {
+      const escaped = escapeHtml(prettyJson(obj));
+      return escaped.replace(
+        /(&quot;(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\&]|&(?!quot;))*&quot;(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
+        (match) => {
+          if (/^&quot;/.test(match)) {
+            if (/:$/.test(match)) return `<span class="jk">${match}</span>`;
+            return `<span class="js">${match}</span>`;
+          }
+          if (/true|false/.test(match)) return `<span class="jb">${match}</span>`;
+          if (/null/.test(match)) return `<span class="jnull">${match}</span>`;
+          return `<span class="jn">${match}</span>`;
+        }
+      );
+    }
+
+    function renderJson(elId, obj) {
+      const el = document.getElementById(elId);
+      if (el) el.innerHTML = highlightJson(obj);
+    }
+
+    function toggleApiDrawer(forceState) {
+      const el = document.getElementById('api-drawer');
+      const open = typeof forceState === 'boolean' ? forceState : !el.classList.contains('open');
+      el.classList.toggle('open', open);
+    }
+
+    function updateApiDrawer(azureCall, responseData) {
+      if (!azureCall) return;
+      document.getElementById('api-drawer-sub').textContent = `Captured live call (${new Date().toLocaleTimeString()})`;
+      document.getElementById('api-drawer-endpoint').innerHTML =
+        `<strong style="color:var(--blue);">${escapeHtml(azureCall.method)}</strong> ${escapeHtml(azureCall.url)}`;
+      renderJson('api-drawer-req', { headers: azureCall.headers, body: azureCall.body });
+      const { azureCall: _omit, ...cleanResp } = responseData || {};
+      renderJson('api-drawer-res', cleanResp);
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+      if (data && data.azureCall) updateApiDrawer(data.azureCall, data);
+      return data;
+    }
+
+    function fmtBytes(b) {
+      if (b == null) return '-';
+      if (b >= 1024 * 1024) return (b / (1024 * 1024)).toFixed(2) + ' MB';
+      if (b >= 1024) return (b / 1024).toFixed(1) + ' KB';
+      return b + ' B';
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    async function loadConfig() {
+      const cfg = await api('/api/config');
+      document.getElementById('hdr-search').textContent = `Search: ${cfg.searchServiceName}`;
+      document.getElementById('hdr-agent').textContent = `Agent: ${cfg.promptAgentName} (${cfg.agentModel})`;
+      const p = cfg.portalUrls || {};
+      const bind = (id, url) => { const el = document.getElementById(id); if (el && url) el.href = url; };
+      bind('link-rg', p.resourceGroup);
+      bind('link-search', p.search);
+      bind('link-skillsets', p.searchSkillsets);
+      bind('link-indexers', p.searchIndexers);
+      bind('link-indexes', p.searchIndexes);
+      bind('link-foundry', p.foundry);
+      bind('a1-link-ds', p.searchDataSources);
+      bind('a1-link-skillset', p.searchSkillsets);
+      bind('a1-link-indexer', p.searchIndexers);
+      bind('a2-link-indexes', p.searchIndexes);
+      bind('a3-link-search', p.search);
+      bind('a4-link-indexes', p.searchIndexes);
+      bind('a5-link-foundry', p.foundry);
+      bind('a5-link-foundry-arm', p.foundryResource);
+    }
+
+    async function loadSkillsOverview() {
+      try {
+        const data = await api('/api/skills/overview');
+        const last = data.indexerStatus.lastResult || {};
+        const hist = data.indexerStatus.executionHistory || [];
+        const processedRun = (last.itemsProcessed > 0 ? last : hist.find(h => (h.itemsProcessed || 0) > 0)) || last;
+        document.getElementById('skills-kpis').innerHTML = `
+          <div class="stage"><div class="metric-label">Indexer Status</div><div class="metric" style="color:var(--green)">${escapeHtml(last.status || 'n/a')}</div></div>
+          <div class="stage"><div class="metric-label">Source Docs Processed</div><div class="metric">${processedRun.itemsProcessed ?? '-'}</div></div>
+          <div class="stage"><div class="metric-label">Projected Chunks</div><div class="metric">${data.indexStats.documentCount ?? '-'}</div></div>
+          <div class="stage"><div class="metric-label">Vector Memory (Scalar)</div><div class="metric">${fmtBytes(data.indexStats.vectorIndexSize)}</div></div>
+        `;
+        renderJson('skills-json', data.skillset);
+        document.getElementById('skills-chunks').innerHTML = data.sampleChunks.map(c => `
+          <div class="hit">
+            <div class="hit-title"><span>${escapeHtml(c.title)}</span><span class="muted">${escapeHtml(c.chunk_id.slice(0, 18))}…</span></div>
+            <div>${escapeHtml(c.chunk.slice(0, 260))}${c.chunk.length > 260 ? '…' : ''}</div>
+          </div>
+        `).join('');
+      } catch (e) {
+        document.getElementById('skills-chunks').textContent = 'Error: ' + e.message;
+      }
+    }
+
+    async function loadVectorStats() {
+      try {
+        const data = await api('/api/vectors/stats');
+        document.getElementById('vector-stats-grid').innerHTML = data.indexes.map(idx => `
+          <div class="stage">
+            <div style="font-weight:700; color:var(--accent);">${escapeHtml(idx.label)}</div>
+            <div class="muted" style="margin-bottom:8px;">${escapeHtml(idx.algo)} · ${escapeHtml(idx.compression)}</div>
+            <div class="metric">${fmtBytes(idx.vectorIndexSize)}</div>
+            <div class="metric-label">${idx.algo === 'exhaustiveKnn' ? 'Vector Index RAM (No HNSW graph · scans disk)' : `Vector Index RAM ${idx.vectorPctOfFloat32 != null ? `(${idx.vectorPctOfFloat32}% of float32 HNSW)` : ''}`}</div>
+            <div class="muted" style="margin-top:6px;">Docs: ${idx.documentCount} · Total Storage: ${fmtBytes(idx.storageSize)}</div>
+          </div>
+        `).join('');
+      } catch (e) {
+        document.getElementById('vector-stats-grid').textContent = 'Error: ' + e.message;
+      }
+    }
+
+    function setVecQuery(q) {
+      document.getElementById('vec-query').value = q;
+      runVectorCompare();
+    }
+
+    async function runVectorCompare() {
+      const btn = document.getElementById('btn-vec-run');
+      btn.disabled = true;
+      btn.textContent = 'Running...';
+      try {
+        const data = await api('/api/vectors/compare', {
+          method: 'POST',
+          body: JSON.stringify({
+            query: document.getElementById('vec-query').value,
+            k: Number(document.getElementById('vec-k').value),
+            oversampling: Number(document.getElementById('vec-over').value),
+            useHybrid: document.getElementById('vec-hybrid').checked,
+          }),
+        });
+        document.getElementById('vector-results-grid').innerHTML = data.results.map(r => `
+          <div class="card" style="margin-bottom:0;">
+            <h3>${escapeHtml(r.label)}</h3>
+            <div class="row" style="margin-bottom:8px;">
+              <span class="pill green">${data.useHybrid ? 'Overlap' : 'Recall'}@${data.k}: ${r.recallAtK}%</span>
+              <span class="pill accent">${r.latencyMs} ms</span>
+            </div>
+            ${r.hits.map((h, i) => `
+              <div class="hit">
+                <div class="hit-title"><span>#${i+1} ${escapeHtml(h.title)}</span><span>${h.score}</span></div>
+                <div>${escapeHtml(h.snippet)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `).join('');
+      } catch (e) {
+        document.getElementById('vector-results-grid').innerHTML = `<div class="card">Error: ${escapeHtml(e.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run 4-Way Benchmark';
+      }
+    }
+
+    async function loadKBOverview() {
+      try {
+        const data = await api('/api/kb/overview');
+        document.getElementById('kb-sources-grid').innerHTML = data.knowledgeSources.map(ks => `
+          <div class="stage">
+            <div class="row" style="justify-content:space-between;">
+              <strong>${escapeHtml(ks.name)}</strong>
+              <span class="pill accent">${escapeHtml(ks.kind || 'error')}</span>
+            </div>
+            <p class="muted" style="margin:6px 0 0;">${escapeHtml(ks.description || ks.error || '')}</p>
+          </div>
+        `).join('');
+      } catch (e) {
+        document.getElementById('kb-sources-grid').textContent = 'Error: ' + e.message;
+      }
+    }
+
+    async function runKBRetrieve() {
+      const btn = document.getElementById('btn-kb-run');
+      btn.disabled = true;
+      btn.textContent = 'Retrieving...';
+      try {
+        const data = await api('/api/kb/retrieve', {
+          method: 'POST',
+          body: JSON.stringify({
+            query: document.getElementById('kb-query').value,
+            reasoningEffort: document.getElementById('kb-effort').value,
+            userSlot: document.getElementById('kb-user').value,
+            includeSearchIndex: document.getElementById('kb-use-search').checked,
+            includeSharePoint: document.getElementById('kb-use-sp').checked,
+          }),
+        });
+        renderJson('kb-activity', { latencyMs: data.latencyMs, activity: data.raw.activity || [] });
+        renderJson('kb-refs', { references: data.raw.references || [], response: data.raw.response || [] });
+      } catch (e) {
+        document.getElementById('kb-activity').textContent = 'Error: ' + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run Agentic Retrieve';
+      }
+    }
+
+    // --- ACT 4: Knowledge Graph (Connected Subgraph Layout!) ---
+    const KG_COLORS = {
+      Department: '#2563eb',
+      Policy: '#6d28d9',
+      ProgramOrRule: '#15803d',
+      Role: '#b45309',
+      Location: '#be185d',
+    };
+    const KG_COLUMNS = ['Department', 'Policy', 'ProgramOrRule', 'Role', 'Location'];
+    let kgData = { nodes: [], edges: [] };
+    let kgSelectedId = null;
+    let kgQueryHitIds = null; // Set of node IDs highlighted by Direct GQL or NL Graph KB query
+
+    function highlightGraphFromRows(rows, label) {
+      const nodeIds = new Set((kgData.nodes || []).map(n => n.id));
+      const matched = new Set();
+      const lowerMap = new Map((kgData.nodes || []).map(n => [n.id.toLowerCase(), n.id]));
+      function scan(v) {
+        if (typeof v === 'string') {
+          if (nodeIds.has(v)) matched.add(v);
+          else {
+            const hit = lowerMap.get(v.trim().toLowerCase());
+            if (hit) matched.add(hit);
+          }
+        } else if (Array.isArray(v)) v.forEach(scan);
+        else if (v && typeof v === 'object') {
+          for (const [k, val] of Object.entries(v)) {
+            if (!k.startsWith('@search.')) scan(val);
+          }
+        }
+      }
+      scan(rows);
+      if (matched.size > 0) {
+        kgSelectedId = null;
+        kgQueryHitIds = matched;
+        document.getElementById('kg-selected-info').innerHTML =
+          `<strong>Highlighted ${matched.size} matched entities</strong> from ${escapeHtml(label)} · <a href="#" style="color:var(--blue);" onclick="kgQueryHitIds=null; renderGraphSvg(); document.getElementById('kg-selected-info').textContent='Click any node to highlight its relationships'; return false;">Clear</a>`;
+        renderGraphSvg();
+      }
+    }
+
+    function toggleOntologyView() {
+      const el = document.getElementById('kg-ontology-card');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function renderGraphSvg() {
+      const svg = document.getElementById('kg-svg');
+      const nodes = kgData.nodes || [];
+      const edges = kgData.edges || [];
+      if (!nodes.length) {
+        svg.innerHTML = `<text x="660" y="220" text-anchor="middle" fill="#475569" font-size="14">No graph nodes extracted yet...</text>`;
+        return;
+      }
+
+      // Build degree & adjacency so we pick a rich, 100% CONNECTED multi-hop subgraph!
+      const nodeById = Object.fromEntries(nodes.map(n => [n.id, n]));
+      const degree = {};
+      for (const e of edges) {
+        degree[e.source] = (degree[e.source] || 0) + 1;
+        degree[e.target] = (degree[e.target] || 0) + 1;
+      }
+
+      // Pick top ProgramOrRule hubs, ALWAYS prioritizing nodes matched by the active GQL/NL query!
+      const rules = nodes
+        .filter(n => n.type === 'ProgramOrRule')
+        .sort((a, b) => {
+          const ah = kgQueryHitIds && kgQueryHitIds.has(a.id) ? 1000 : 0;
+          const bh = kgQueryHitIds && kgQueryHitIds.has(b.id) ? 1000 : 0;
+          return (bh + (degree[b.id] || 0)) - (ah + (degree[a.id] || 0));
+        })
+        .slice(0, 14);
+      const chosenIds = new Set(rules.map(n => n.id));
+      if (kgQueryHitIds) {
+        for (const id of kgQueryHitIds) if (nodeById[id]) chosenIds.add(id);
+      }
+
+      // Pull in every Policy, Role, and Location connected to those chosen rules
+      for (const e of edges) {
+        if (chosenIds.has(e.source) && nodeById[e.target]) chosenIds.add(e.target);
+        if (chosenIds.has(e.target) && nodeById[e.source]) chosenIds.add(e.source);
+      }
+      // Pull in every Department owning those chosen Policies
+      for (const e of edges) {
+        if (chosenIds.has(e.target) && nodeById[e.source] && nodeById[e.source].type === 'Department') {
+          chosenIds.add(e.source);
+        }
+      }
+
+      const byType = {};
+      for (const t of KG_COLUMNS) byType[t] = [];
+      for (const id of chosenIds) {
+        const n = nodeById[id];
+        if (n && byType[n.type]) byType[n.type].push(n);
+      }
+      for (const t of KG_COLUMNS) {
+        byType[t].sort((a, b) => {
+          const ah = kgQueryHitIds && kgQueryHitIds.has(a.id) ? 1000 : 0;
+          const bh = kgQueryHitIds && kgQueryHitIds.has(b.id) ? 1000 : 0;
+          return (bh + (degree[b.id] || 0)) - (ah + (degree[a.id] || 0));
+        });
+        byType[t] = byType[t].slice(0, 14);
+      }
+
+      const pos = {};
+      const colX = [80, 355, 650, 955, 1175];
+      KG_COLUMNS.forEach((col, ci) => {
+        const list = byType[col];
+        const step = list.length > 1 ? 370 / (list.length - 1) : 0;
+        list.forEach((n, ni) => {
+          pos[n.id] = { x: colX[ci], y: list.length === 1 ? 220 : 42 + ni * step, node: n };
+        });
+      });
+
+      // Only render edges whose both endpoints are visible, and filter out any orphan nodes
+      const visibleEdges = edges.filter(e => pos[e.source] && pos[e.target]);
+      const connectedVisible = new Set();
+      for (const e of visibleEdges) { connectedVisible.add(e.source); connectedVisible.add(e.target); }
+
+      const hasFilter = Boolean(kgSelectedId || (kgQueryHitIds && kgQueryHitIds.size > 0));
+      const activeSet = new Set();
+      if (kgSelectedId) {
+        activeSet.add(kgSelectedId);
+        for (const e of visibleEdges) {
+          if (e.source === kgSelectedId) activeSet.add(e.target);
+          if (e.target === kgSelectedId) activeSet.add(e.source);
+        }
+      } else if (kgQueryHitIds && kgQueryHitIds.size > 0) {
+        for (const id of kgQueryHitIds) activeSet.add(id);
+      }
+
+      let html = '';
+      KG_COLUMNS.forEach((col, ci) => {
+        html += `<text x="${colX[ci]}" y="20" text-anchor="start" fill="${KG_COLORS[col]}" font-size="11" font-weight="800" opacity="0.9">${col.toUpperCase()}</text>`;
+      });
+      for (const e of visibleEdges) {
+        const p1 = pos[e.source], p2 = pos[e.target];
+        const isHit = kgSelectedId
+          ? (e.source === kgSelectedId || e.target === kgSelectedId)
+          : (kgQueryHitIds && kgQueryHitIds.has(e.source) && kgQueryHitIds.has(e.target));
+        const opacity = hasFilter ? (isHit ? 0.95 : 0.10) : 0.38;
+        const stroke = isHit ? '#2563eb' : '#64748b';
+        const mx = (p1.x + p2.x) / 2;
+        html += `<path d="M ${p1.x} ${p1.y} C ${mx} ${p1.y}, ${mx} ${p2.y}, ${p2.x} ${p2.y}" fill="none" stroke="${stroke}" stroke-width="${isHit ? 2.4 : 1.1}" opacity="${opacity}" />`;
+      }
+      for (const id of Object.keys(pos)) {
+        if (!connectedVisible.has(id)) continue;
+        const { x, y, node } = pos[id];
+        const color = KG_COLORS[node.type] || '#94a3b8';
+        const op = (!hasFilter || activeSet.has(id)) ? 1 : 0.18;
+        const shortLabel = node.label.length > 26 ? node.label.slice(0, 24) + '…' : node.label;
+        html += `
+          <g class="kg-node" data-id="${escapeHtml(id)}" style="cursor:pointer;" opacity="${op}">
+            <circle cx="${x}" cy="${y}" r="${kgSelectedId === id ? 8 : 5.5}" fill="${color}" stroke="#ffffff" stroke-width="1.5" />
+            <text x="${x + 9}" y="${y + 3.5}" fill="#0f172a" font-size="10.5">${escapeHtml(shortLabel)}</text>
+          </g>
+        `;
+      }
+      svg.innerHTML = html;
+      svg.querySelectorAll('.kg-node').forEach(g => {
+        g.addEventListener('click', () => {
+          const id = g.getAttribute('data-id');
+          kgQueryHitIds = null; kgSelectedId = (kgSelectedId === id) ? null : id;
+          const info = document.getElementById('kg-selected-info');
+          if (kgSelectedId) {
+            const rels = visibleEdges.filter(e => e.source === kgSelectedId || e.target === kgSelectedId);
+            info.textContent = `Selected: ${kgSelectedId} (${rels.length} connected edges — click again to clear)`;
+          } else {
+            info.textContent = 'Click any node to highlight its relationships';
+          }
+          renderGraphSvg();
+        });
+      });
+    }
+
+    async function loadGraphOverview() {
+      try {
+        const data = await api('/api/graph/overview');
+        kgData = data;
+        const graphItems = (data.ontology && data.ontology['@graph']) || [];
+        const classes = graphItems.filter(x => x['@type'] === 'owl:Class').length;
+        const props = graphItems.filter(x => x['@type'] === 'owl:ObjectProperty').length;
+        document.getElementById('kg-kpis').innerHTML = `
+          <div class="stage"><div class="metric-label">Sync Status</div><div class="metric" style="color:var(--green)">${escapeHtml(data.status.synchronizationStatus || 'ready')}</div></div>
+          <div class="stage"><div class="metric-label">Ontology Schema</div><div class="metric">${classes} Classes · ${props} Hops</div></div>
+          <div class="stage"><div class="metric-label">Extracted Nodes</div><div class="metric">${data.nodes.length}</div></div>
+          <div class="stage"><div class="metric-label">Extracted Triples</div><div class="metric">${data.edges.length}</div></div>
+        `;
+        renderJson('kg-ontology-json', data.ontology);
+        renderGraphSvg();
+      } catch (e) {
+        document.getElementById('kg-kpis').innerHTML = `<div class="stage">Graph error: ${escapeHtml(e.message)}</div>`;
+      }
+    }
+
+    function runGraphRetrievePreset(q) {
+      document.getElementById('kg-nl-query').value = q;
+      runGraphRetrieve();
+    }
+
+    async function runGraphRetrieve() {
+      const btn = document.getElementById('btn-kg-nl');
+      btn.disabled = true;
+      btn.textContent = 'Traversing...';
+      try {
+        const data = await api('/api/graph/retrieve', {
+          method: 'POST',
+          body: JSON.stringify({ query: document.getElementById('kg-nl-query').value }),
+        });
+        const activity = data.raw.activity || [];
+        const gqlStep = activity.find(a => a.graphSearchArguments || a.gql || (a.type || '').toLowerCase().includes('graph'));
+        const genGql = gqlStep && (gqlStep.gql || (gqlStep.graphSearchArguments && gqlStep.graphSearchArguments.gql));
+        document.getElementById('kg-generated-gql').innerHTML = genGql
+          ? `<strong>Auto-generated GQL (${data.latencyMs} ms):</strong> <code>${escapeHtml(genGql)}</code>`
+          : `Completed in ${data.latencyMs} ms (${activity.length} activity steps)`;
+        renderJson('kg-nl-output', data.raw);
+        highlightGraphFromRows(expandEmbeddedJson(data.raw.response || []), 'Natural-Language Graph KB');
+      } catch (e) {
+        document.getElementById('kg-nl-output').textContent = 'Error: ' + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Ask Graph KB';
+      }
+    }
+
+    function setGqlPreset(gql) {
+      document.getElementById('kg-gql-input').value = gql;
+      runDirectGql();
+    }
+
+    async function runDirectGql() {
+      const btn = document.getElementById('btn-kg-gql');
+      btn.disabled = true;
+      btn.textContent = 'Running...';
+      try {
+        const data = await api('/api/graph/gql', {
+          method: 'POST',
+          body: JSON.stringify({
+            gql: document.getElementById('kg-gql-input').value,
+            hydrate: document.getElementById('kg-gql-hydrate').checked,
+          }),
+        });
+        renderJson('kg-gql-output', { latencyMs: data.latencyMs, rowCount: (data.raw.value || []).length, rows: data.raw.value || [], statistics: data.raw['@search.graphStatistics'] || data.raw.statistics });
+        highlightGraphFromRows(data.raw.value || [], 'Direct GQL');
+      } catch (e) {
+        document.getElementById('kg-gql-output').textContent = 'Error: ' + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run GQL';
+      }
+    }
+
+    function runTopicPreset(q) {
+      document.getElementById('tg-live-query').value = q;
+      runTopicCompare();
+    }
+
+    async function runTopicCompare() {
+      const btn = document.getElementById('btn-tg-run');
+      btn.disabled = true;
+      btn.textContent = 'Sampling...';
+      try {
+        const data = await api('/api/topic-graph/compare', {
+          method: 'POST',
+          body: JSON.stringify({
+            query: document.getElementById('tg-live-query').value,
+            k: Number(document.getElementById('tg-live-k').value),
+            diversityFactor: Number(document.getElementById('tg-live-df').value),
+          }),
+        });
+        const labels = {
+          none: '1. Standard Vector (kind: "none")',
+          balanced: '2. Topic Graph Balanced (drop-off 0.2)',
+          diverse: `3. Topic Graph Diverse (factor ${data.diversityFactor})`,
+        };
+        document.getElementById('tg-live-results').innerHTML = data.results.map(r => `
+          <div class="card" style="margin-bottom:0;">
+            <h3>${escapeHtml(labels[r.kind] || r.kind)}</h3>
+            <div class="row" style="margin-bottom:8px;">
+              <span class="pill accent">${r.latencyMs} ms</span>
+              <span class="pill green">${r.uniqueTopics} distinct topic${r.uniqueTopics === 1 ? '' : 's'}</span>
+            </div>
+            <div style="display:flex; gap:4px; margin-bottom:10px;">
+              ${r.hits.map(h => `<div title="${escapeHtml(h.topic?.label || '')}" style="flex:1; height:10px; border-radius:4px; background:${h.topic?.color || '#64748b'};"></div>`).join('')}
+            </div>
+            ${r.hits.map((h, i) => `
+              <div class="hit" style="border-left: 4px solid ${h.topic?.color || '#64748b'};">
+                <div class="hit-title">
+                  <span>#${i+1} ${escapeHtml(h.title)}</span>
+                  <span style="white-space:nowrap;">${h.score}</span>
+                </div>
+                <div style="margin-bottom:4px;">
+                  <span class="pill" style="font-size:10.5px; padding:1px 7px; color:${h.topic?.color || '#475569'}; border-color:${h.topic?.color || '#cbd5e1'};">● ${escapeHtml(h.topic?.label || 'Topic')}</span>
+                </div>
+                <div>${escapeHtml(h.snippet)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `).join('');
+      } catch (e) {
+        document.getElementById('tg-live-results').innerHTML = `<div class="card">Error: ${escapeHtml(e.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run 3-Way Topic Sampling';
+      }
+    }
+
+    // --- ACT 5: 2-User Auth & Prompt Agent ---
+    function renderUserState(u) {
+      const badge = document.getElementById(`badge-${u.slot}`);
+      const flow = document.getElementById(`flow-${u.slot}`);
+      const kbBadge = document.getElementById(`kb-badge-${u.slot}`);
+      const kbFlow = document.getElementById(`kb-flow-${u.slot}`);
+      const labelPrefix = u.slot === 'userA' ? 'User A: ' : 'User B: ';
+      if (u.status === 'signed_in') {
+        badge.className = 'pill green';
+        badge.textContent = `Signed in: ${u.upn}`;
+        flow.innerHTML = '';
+        if (kbBadge) { kbBadge.className = 'pill green'; kbBadge.textContent = `${labelPrefix}${u.upn}`; }
+        if (kbFlow) kbFlow.innerHTML = '';
+      } else if (u.status === 'pending') {
+        badge.className = 'pill amber';
+        badge.textContent = 'Waiting for login...';
+        const codeHtml = `
+          <div class="code-box">
+            Open an <strong>InPrivate / Incognito</strong> browser window to
+            <a class="portal-btn" href="${escapeHtml(u.verificationUri)}" target="_blank">${escapeHtml(u.verificationUri)} ↗</a>
+            and enter code: <strong style="font-size:16px; color:var(--amber); letter-spacing:1px;">${escapeHtml(u.userCode)}</strong>
+          </div>
+        `;
+        flow.innerHTML = codeHtml;
+        if (kbBadge) { kbBadge.className = 'pill amber'; kbBadge.textContent = `${labelPrefix}Waiting...`; }
+        if (kbFlow) kbFlow.innerHTML = codeHtml;
+      } else if (u.status === 'error') {
+        badge.className = 'pill red';
+        badge.textContent = 'Error: ' + (u.name || 'failed');
+        flow.innerHTML = '';
+        if (kbBadge) { kbBadge.className = 'pill red'; kbBadge.textContent = `${labelPrefix}Error`; }
+        if (kbFlow) kbFlow.innerHTML = '';
+      } else {
+        badge.className = 'pill';
+        badge.textContent = 'Signed out';
+        flow.innerHTML = '';
+        if (kbBadge) { kbBadge.className = 'pill'; kbBadge.textContent = `${labelPrefix}Signed out`; }
+        if (kbFlow) kbFlow.innerHTML = '';
+      }
+    }
+
+    async function refreshUsers() {
+      const data = await api('/api/auth/users');
+      renderUserState(data.userA);
+      renderUserState(data.userB);
+    }
+    async function useAzCli(slot) { renderUserState(await api(`/api/auth/${slot}/use-az-cli`, { method: 'POST' })); }
+    async function startDeviceCode(slot) { renderUserState(await api(`/api/auth/${slot}/device-code`, { method: 'POST' })); }
+    async function signOut(slot) { renderUserState(await api(`/api/auth/${slot}/sign-out`, { method: 'POST' })); }
+
+    async function runAgentCompare() {
+      const btn = document.getElementById('btn-agent-run');
+      btn.disabled = true;
+      btn.textContent = 'Calling Foundry Prompt Agent...';
+      document.getElementById('ans-userA').textContent = 'Thinking...';
+      document.getElementById('ans-userB').textContent = 'Thinking...';
+      try {
+        const data = await api('/api/agent/compare', {
+          method: 'POST',
+          body: JSON.stringify({
+            prompt: document.getElementById('agent-prompt').value,
+            slots: ['userA', 'userB'],
+          }),
+        });
+        for (const slot of ['userA', 'userB']) {
+          const r = data.results[slot];
+          const meta = document.getElementById(`meta-${slot}`);
+          const ans = document.getElementById(`ans-${slot}`);
+          if (r.error) {
+            meta.className = 'pill red';
+            meta.textContent = 'Error';
+            ans.textContent = r.error;
+          } else {
+            meta.className = 'pill green';
+            meta.textContent = `${r.upn} · ${r.latencyMs} ms · ${r.toolCalls.length} MCP call(s)`;
+            ans.textContent = r.answer || '(empty response)';
+          }
+        }
+      } catch (e) {
+        document.getElementById('ans-userA').textContent = 'Error: ' + e.message;
+        document.getElementById('ans-userB').textContent = 'Error: ' + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Ask Both Users Simultaneously';
+      }
+    }
+
+    if (window.mountVisualStories) window.mountVisualStories();
+    loadConfig();
+    loadSkillsOverview();
+    loadVectorStats();
+    loadKBOverview();
+    loadGraphOverview();
+    refreshUsers();
+    setInterval(refreshUsers, 3000);
+  </script>
+</body>
+</html>

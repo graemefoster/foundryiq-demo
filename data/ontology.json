@@ -1,0 +1,62 @@
+{
+  "@context": {
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "ex": "https://schema.search.azure.com/entities#"
+  },
+  "@graph": [
+    {
+      "@id": "ex:Department",
+      "@type": "owl:Class",
+      "rdfs:comment": "A Contoso department, office, committee, or team that owns or administers corporate policies (for example Corporate Treasury, Chief People Officer, Global Benefits, CISO Office, Compensation Committee, Strategic Sourcing, Site Reliability Engineering, AI Platform Architecture, Office of the General Counsel)."
+    },
+    {
+      "@id": "ex:Policy",
+      "@type": "owl:Class",
+      "rdfs:comment": "A named Contoso corporate policy, guide, runbook, or architecture standard document."
+    },
+    {
+      "@id": "ex:Role",
+      "@type": "owl:Class",
+      "rdfs:comment": "An employee job level, executive title, or operational role (for example Full-Time Employee, Senior Director, VP, CFO, General Counsel, Incident Commander, Principal, Birthing Parent)."
+    },
+    {
+      "@id": "ex:ProgramOrRule",
+      "@type": "owl:Class",
+      "rdfs:comment": "A specific Contoso benefit, program, allowance, spend threshold, severity tier, security control, or technical standard defined inside a policy (for example Business Class Airfare, Paid Parental Leave, Work From Anywhere, Home Office Stipend, Tier 1 Hotel Cap, SEV-0 Incident, Binary Quantization, ESPP, Purview Sensitivity Labels)."
+    },
+    {
+      "@id": "ex:Location",
+      "@type": "owl:Class",
+      "rdfs:comment": "A city, hub office, or geographic tier referenced in Contoso policies (for example Sydney, Seattle, London, Dublin, New York, San Francisco, Tokyo, Singapore, Melbourne)."
+    },
+    {
+      "@id": "ex:ownsPolicy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": { "@id": "ex:Department" },
+      "rdfs:range": { "@id": "ex:Policy" },
+      "rdfs:comment": "Links a Contoso department, office, or committee to a corporate policy, guide, or runbook that it owns."
+    },
+    {
+      "@id": "ex:definesRule",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": { "@id": "ex:Policy" },
+      "rdfs:range": { "@id": "ex:ProgramOrRule" },
+      "rdfs:comment": "Links a policy, guide, or runbook to a specific benefit, program, cap, threshold, severity level, or standard that it defines."
+    },
+    {
+      "@id": "ex:appliesToRole",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": { "@id": "ex:ProgramOrRule" },
+      "rdfs:range": { "@id": "ex:Role" },
+      "rdfs:comment": "Links a benefit, rule, or approval threshold to an employee role, level, or executive title that is eligible for it or must approve it."
+    },
+    {
+      "@id": "ex:appliesInLocation",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": { "@id": "ex:ProgramOrRule" },
+      "rdfs:range": { "@id": "ex:Location" },
+      "rdfs:comment": "Links a policy rule, hotel cap, or hybrid hub schedule to a specific city or hub office location where it applies."
+    }
+  ]
+}

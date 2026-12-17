@@ -1,0 +1,14 @@
+CONTOSO HYBRID WORK AND DISTRIBUTED COLLABORATION POLICY
+Document ID: HR-HW-2026-02 | Effective Date: August 1, 2026 | Owner: Chief People Officer
+
+1. HYBRID WORK MODEL
+Contoso operates a structured hybrid model designed to balance deep individual focus with high-bandwidth team collaboration. Employees assigned to a hub office (Sydney, Seattle, London, or Dublin) are expected in-office on core collaboration days: Tuesday, Wednesday, and Thursday. Monday and Friday are designated flexible focus days where remote work is encouraged.
+
+2. HOME OFFICE EQUIPMENT STIPEND
+All full-time employees receive a one-time USD $1,500 ergonomic home-office setup allowance upon hire, plus a recurring USD $600 refresh stipend every 24 months. Eligible items include standing desks, ergonomic chairs, external 4K monitors, mechanical keyboards, lighting, and acoustic panels. High-speed home internet is reimbursed up to USD $85 per month via payroll allowance.
+
+3. WORK FROM ANYWHERE (WFA) PROGRAM
+Full-time employees with at least 6 months of tenure may work remotely from an approved international or domestic location for up to 4 weeks (20 business days) per calendar year. Requests must be logged in Workday at least 30 days in advance so Global Mobility can verify tax nexus, visa compliance, and export-control restrictions. Working from sanctioned jurisdictions or countries without a Contoso payroll entity requires Legal pre-clearance.
+
+4. CORE HOURS AND ASYNC NORMS
+Teams spanning multiple time zones maintain a 4-hour daily overlap window and default to asynchronous written design docs for architectural decisions. Meetings exceeding 30 minutes must include a written agenda circulated 24 hours in advance. No internal recurring meetings may be scheduled on Friday afternoons local time.

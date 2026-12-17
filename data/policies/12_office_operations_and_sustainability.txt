@@ -1,0 +1,11 @@
+CONTOSO WORKPLACE OPERATIONS, VISITOR ACCESS, AND CARBON NEUTRALITY POLICY
+Document ID: OPS-WS-2026-08 | Effective Date: August 15, 2026 | Owner: Global Workplace Services
+
+1. OFFICE ACCESS AND VISITOR PROTOCOL
+All Contoso hub offices operate 24/7 badge-controlled access for employees. External visitors must be pre-registered in Envoy at least 2 hours prior to arrival, sign a digital NDA at reception, wear a visible dated visitor badge, and remain escorted at all times inside secure engineering floors. Photography of whiteboards or monitors in restricted zones is prohibited.
+
+2. CATERING AND COMMUTER BENEFITS
+On core collaboration days (Tuesday-Thursday), hub offices provide subsidized barista coffee, healthy snacks, and catered team lunches. Employees commuting via public transit, cycling, or electric vehicle carpool receive a USD $120/month Green Commuter subsidy.
+
+3. SUSTAINABILITY AND 2030 NET-ZERO COMMITMENT
+Contoso has committed to Scope 1 and Scope 2 carbon neutrality by 2028 and full Scope 3 net-zero by 2030. All hub offices run on 100% renewable electricity certificates, and cloud engineering teams track per-region carbon intensity when selecting Azure deployment regions for batch training workloads.
